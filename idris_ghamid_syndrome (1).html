@@ -1,0 +1,1897 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="author" content="Al-Idrisi Journal of Cognitive Psychiatry" />
+<meta name="description" content="Idris Ghamid Syndrome — A phenomenological case report archive. Al-Idrisi Journal of Cognitive Psychiatry, Vol. 1, 2025. Bilingual Arabic/English." />
+<title>Idris Ghamid Syndrome · IJCP Vol. 1 (2025)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Tinos:ital,wght@0,400;0,700;1,400&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   IGS — MODERN MINIMALIST INTERACTIVE DESIGN SYSTEM v6
+   Bilingual (AR/EN) · single-file · animations as meaning
+   ============================================================ */
+
+:root {
+  --ink: #0a0a0a;
+  --ink-soft: #2a2a2a;
+  --ink-mute: #6a6a6a;
+  --ink-faint: #a8a8a8;
+  --rule: #e6e6e6;
+  --rule-soft: #f1f1f1;
+  --paper: #fdfdfc;
+  --paper-tint: #f7f7f5;
+  --accent: #1a3a5c;
+  --accent-soft: #eef3f8;
+  --accent-bright: #2a5a8c;
+  --warm: #c89a3a;
+  --positive: #2a6c4a;
+
+  --font-serif: 'Tinos', 'Charter', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, system-ui, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace;
+  --font-ar: 'Amiri', 'Noto Sans Arabic', 'Scheherazade New', serif;
+  --font-ar-sans: 'Noto Sans Arabic', 'Inter', sans-serif;
+
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur: 600ms;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: var(--font-sans);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: 'kern' 1, 'liga' 1;
+  overflow-x: hidden;
+}
+
+/* ---------- BILINGUAL SYSTEM ---------- */
+/* Default body class: lang-en. Toggle adds/removes lang-ar. */
+.en { display: inline; }
+.ar { display: none; font-family: var(--font-ar); }
+body.lang-ar .en { display: none; }
+body.lang-ar .ar { display: inline; }
+body.lang-ar { direction: rtl; font-family: var(--font-ar-sans); }
+body.lang-en { direction: ltr; }
+
+/* For block-level bilingual elements */
+.block-en { display: block; }
+.block-ar { display: none; font-family: var(--font-ar); direction: rtl; }
+body.lang-ar .block-en { display: none; }
+body.lang-ar .block-ar { display: block; }
+
+/* When AR, change the body font for UI text */
+body.lang-ar { font-family: var(--font-ar-sans); }
+body.lang-ar h1, body.lang-ar h2, body.lang-ar h3, body.lang-ar h4,
+body.lang-ar .nav-brand, body.lang-ar .toggle-label,
+body.lang-ar .label, body.lang-ar .meta, body.lang-ar .kicker,
+body.lang-ar .paper-tab, body.lang-ar button {
+  font-family: var(--font-ar-sans) !important;
+}
+body.lang-ar .criterion-title,
+body.lang-ar .criterion-body,
+body.lang-ar .paper-body p,
+body.lang-ar .paper-body li,
+body.lang-ar .abstract-body,
+body.lang-ar .section-body p {
+  font-family: var(--font-ar) !important;
+}
+
+::selection { background: var(--accent); color: #fff; }
+
+/* ---------- SCROLL PROGRESS ---------- */
+.scroll-progress {
+  position: fixed; top: 0; left: 0;
+  width: 0%; height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-bright));
+  z-index: 1000;
+  transition: width 80ms linear;
+}
+
+/* ---------- NAV ---------- */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 900;
+  background: rgba(253, 253, 252, 0.78);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 220ms var(--ease), background 220ms var(--ease);
+}
+.nav.scrolled { border-bottom-color: var(--rule); background: rgba(253, 253, 252, 0.92); }
+.nav-inner {
+  max-width: 1280px; margin: 0 auto;
+  padding: 16px 32px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 32px;
+}
+.nav-brand {
+  font-family: var(--font-sans);
+  font-weight: 700; font-size: 14px;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-decoration: none;
+  display: flex; align-items: center; gap: 10px;
+}
+.nav-brand-mark {
+  width: 22px; height: 22px;
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700;
+  transition: transform 360ms var(--ease), background 360ms var(--ease), color 360ms var(--ease);
+}
+.nav-brand:hover .nav-brand-mark {
+  transform: rotate(45deg) scale(1.08);
+  background: var(--ink); color: var(--paper);
+}
+.nav-links {
+  display: flex; gap: 24px; align-items: center;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 13px; font-weight: 500;
+  color: var(--ink-soft);
+  text-decoration: none;
+  position: relative;
+  padding: 4px 0;
+  transition: color 200ms var(--ease);
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: 0; left: 0;
+  width: 0; height: 1px; background: var(--accent);
+  transition: width 280ms var(--ease-out);
+}
+.nav-links a:hover { color: var(--ink); }
+.nav-links a:hover::after { width: 100%; }
+
+.nav-right { display: flex; gap: 14px; align-items: center; }
+
+/* ---------- LANGUAGE TOGGLE ---------- */
+.lang-toggle {
+  display: inline-flex; align-items: center;
+  background: var(--paper-tint);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 3px;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  position: relative;
+  user-select: none;
+}
+.lang-toggle-option {
+  padding: 6px 14px;
+  font-size: 12px; font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ink-mute);
+  border-radius: 999px;
+  z-index: 1;
+  position: relative;
+  transition: color 240ms var(--ease);
+}
+.lang-toggle-option.active { color: var(--paper); }
+.lang-toggle-slider {
+  position: absolute;
+  top: 3px; left: 3px;
+  width: calc(50% - 3px);
+  height: calc(100% - 6px);
+  background: var(--ink);
+  border-radius: 999px;
+  transition: transform 320ms var(--ease-out);
+  z-index: 0;
+}
+body.lang-ar .lang-toggle-slider { transform: translateX(100%); }
+
+/* ---------- HERO ---------- */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: flex-start;
+  padding: 140px 32px 80px;
+  max-width: 1280px; margin: 0 auto;
+  position: relative;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -1;
+}
+.hero-bg::before {
+  content: '';
+  position: absolute;
+  top: 30%; left: 50%;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(26,58,92,0.08), transparent 65%);
+  transform: translate(-50%, -50%);
+  animation: pulse 8s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+  50% { transform: translate(-50%, -50%) scale(1.15); opacity: 0.9; }
+}
+
+.hero-kicker {
+  font-size: 12px; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 28px;
+  opacity: 0; transform: translateY(20px);
+  animation: heroFade 700ms var(--ease-out) 100ms forwards;
+}
+.hero-title {
+  font-family: var(--font-sans);
+  font-size: clamp(40px, 7vw, 84px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+  margin-bottom: 24px;
+  color: var(--ink);
+  max-width: 920px;
+}
+.hero-title .word {
+  display: inline-block;
+  opacity: 0; transform: translateY(40px);
+  animation: heroFade 800ms var(--ease-out) forwards;
+}
+.hero-subtitle {
+  font-family: var(--font-serif);
+  font-size: clamp(18px, 2.2vw, 24px);
+  line-height: 1.45;
+  color: var(--ink-soft);
+  max-width: 720px;
+  margin-bottom: 40px;
+  opacity: 0; transform: translateY(20px);
+  animation: heroFade 800ms var(--ease-out) 600ms forwards;
+}
+.hero-stats {
+  display: flex; gap: 56px;
+  flex-wrap: wrap;
+  opacity: 0; transform: translateY(20px);
+  animation: heroFade 800ms var(--ease-out) 800ms forwards;
+}
+.stat {
+  display: flex; flex-direction: column; gap: 4px;
+}
+.stat-num {
+  font-family: var(--font-sans);
+  font-size: 40px; font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.stat-label {
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink-mute);
+}
+@keyframes heroFade {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-cta {
+  display: flex; gap: 12px; margin-top: 48px;
+  opacity: 0; transform: translateY(20px);
+  animation: heroFade 800ms var(--ease-out) 1000ms forwards;
+  flex-wrap: wrap;
+}
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 22px;
+  font-family: var(--font-sans);
+  font-size: 13px; font-weight: 600;
+  letter-spacing: 0.01em;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 240ms var(--ease);
+}
+.btn-primary {
+  background: var(--ink); color: var(--paper);
+}
+.btn-primary:hover {
+  background: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(26,58,92,0.18);
+}
+.btn-ghost {
+  background: transparent; color: var(--ink);
+  border-color: var(--rule);
+}
+.btn-ghost:hover {
+  background: var(--paper-tint);
+  border-color: var(--ink-mute);
+}
+.btn .arrow { transition: transform 240ms var(--ease); }
+.btn:hover .arrow { transform: translateX(4px); }
+body.lang-ar .btn:hover .arrow { transform: translateX(-4px); }
+
+/* ---------- SECTION STRUCTURE ---------- */
+.section {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 96px 32px;
+}
+.section-narrow { max-width: 760px; }
+.section-heading {
+  font-family: var(--font-sans);
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-bottom: 16px;
+  color: var(--ink);
+}
+.section-kicker {
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+.section-lede {
+  font-family: var(--font-serif);
+  font-size: 20px; line-height: 1.55;
+  color: var(--ink-soft);
+  max-width: 680px;
+  margin-bottom: 48px;
+}
+
+/* ---------- REVEAL ANIMATION ---------- */
+.reveal {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out);
+}
+.reveal.in { opacity: 1; transform: translateY(0); }
+.reveal.delay-1 { transition-delay: 80ms; }
+.reveal.delay-2 { transition-delay: 160ms; }
+.reveal.delay-3 { transition-delay: 240ms; }
+.reveal.delay-4 { transition-delay: 320ms; }
+.reveal.delay-5 { transition-delay: 400ms; }
+
+/* ---------- ABSTRACT ---------- */
+.abstract {
+  background: var(--paper-tint);
+  border-left: 3px solid var(--accent);
+  padding: 32px 36px;
+  margin: 32px 0 48px;
+}
+.abstract-label {
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.abstract-body {
+  font-family: var(--font-serif);
+  font-size: 17px; line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+/* ---------- CRITERIA GRID ---------- */
+.criteria-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  margin-top: 32px;
+}
+.criterion-card {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 24px 22px;
+  cursor: pointer;
+  position: relative;
+  transition: all 320ms var(--ease-out);
+  overflow: hidden;
+}
+.criterion-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 360ms var(--ease-out);
+}
+.criterion-card:hover {
+  border-color: var(--ink-mute);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.06);
+}
+.criterion-card:hover::before { transform: scaleX(1); }
+.criterion-card.expanded {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+.criterion-card.expanded::before { transform: scaleX(1); }
+
+.criterion-letter {
+  display: inline-flex;
+  width: 32px; height: 32px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700;
+  font-family: var(--font-sans);
+  margin-bottom: 14px;
+  transition: all 280ms var(--ease);
+}
+.criterion-card:hover .criterion-letter,
+.criterion-card.expanded .criterion-letter {
+  background: var(--ink); color: var(--paper);
+  transform: scale(1.08);
+}
+.criterion-domain {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.criterion-card-title {
+  font-family: var(--font-sans);
+  font-size: 15px; font-weight: 600;
+  color: var(--ink);
+  line-height: 1.35;
+  margin-bottom: 10px;
+}
+.criterion-card-severity {
+  display: inline-block;
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink-mute);
+  padding: 3px 8px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+}
+.criterion-detail {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  max-height: 0; overflow: hidden;
+  opacity: 0;
+  transition: max-height 440ms var(--ease-out), opacity 320ms var(--ease-out);
+}
+.criterion-card.expanded .criterion-detail {
+  max-height: 1000px;
+  opacity: 1;
+}
+.criterion-detail-body {
+  font-family: var(--font-serif);
+  font-size: 14px; line-height: 1.65;
+  color: var(--ink-soft);
+  margin-bottom: 12px;
+}
+.criterion-detail-body.block-ar {
+  font-family: var(--font-ar);
+  font-size: 15px; line-height: 1.85;
+  direction: rtl;
+}
+
+/* ---------- DIFFERENTIAL TABLE ---------- */
+.diff-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 32px;
+  font-size: 14px;
+}
+.diff-table th, .diff-table td {
+  text-align: left;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+.diff-table th {
+  font-family: var(--font-sans);
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink-mute);
+  background: var(--paper-tint);
+}
+.diff-table td { font-family: var(--font-serif); line-height: 1.55; color: var(--ink-soft); }
+.diff-table tr:hover td { background: var(--paper-tint); }
+.diff-name { font-weight: 600; color: var(--ink); font-family: var(--font-sans); font-size: 13px; }
+
+/* ---------- PAPERS ---------- */
+.papers-section { background: var(--paper-tint); }
+.papers-section .section { background: transparent; }
+.paper-tabs {
+  display: flex; gap: 4px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 6px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+  position: sticky; top: 80px;
+  z-index: 50;
+  backdrop-filter: blur(12px);
+  background: rgba(253,253,252,0.92);
+}
+.paper-tab {
+  flex: 1; min-width: 180px;
+  padding: 12px 16px;
+  font-family: var(--font-sans);
+  font-size: 13px; font-weight: 600;
+  color: var(--ink-mute);
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 240ms var(--ease);
+  position: relative;
+}
+.paper-tab .paper-tab-num {
+  display: block;
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.1em; color: var(--ink-faint);
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+.paper-tab:hover { color: var(--ink); background: var(--paper-tint); }
+.paper-tab.active {
+  background: var(--ink); color: var(--paper);
+}
+.paper-tab.active .paper-tab-num { color: rgba(255,255,255,0.6); }
+
+.paper-panel {
+  display: none;
+  animation: paperFade 500ms var(--ease-out);
+}
+.paper-panel.active { display: block; }
+@keyframes paperFade {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.paper-masthead {
+  border-top: 3px solid var(--ink);
+  padding: 20px 0;
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink-mute);
+}
+.paper-title-block { margin: 24px 0 32px; padding-bottom: 24px; border-bottom: 1px solid var(--rule); }
+.paper-type {
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.paper-title {
+  font-family: var(--font-sans);
+  font-size: clamp(26px, 3.6vw, 38px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-bottom: 12px;
+  color: var(--ink);
+}
+.paper-subtitle {
+  font-family: var(--font-serif);
+  font-size: 18px; line-height: 1.5;
+  color: var(--ink-soft);
+  margin-bottom: 16px;
+  font-style: italic;
+}
+.paper-byline {
+  font-size: 13px;
+  color: var(--ink-mute);
+  line-height: 1.6;
+}
+.paper-byline strong { color: var(--ink-soft); font-weight: 600; }
+
+.paper-body {
+  max-width: 760px;
+  font-family: var(--font-serif);
+  font-size: 16.5px; line-height: 1.75;
+  color: var(--ink-soft);
+}
+.paper-body p { margin-bottom: 18px; }
+.paper-body p.block-ar {
+  font-family: var(--font-ar);
+  font-size: 17px; line-height: 1.95;
+  direction: rtl;
+}
+.paper-body h3 {
+  font-family: var(--font-sans);
+  font-size: 22px; font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 40px 0 16px;
+}
+.paper-body h4 {
+  font-family: var(--font-sans);
+  font-size: 16px; font-weight: 600;
+  color: var(--ink);
+  margin: 24px 0 10px;
+}
+.paper-body ul, .paper-body ol { margin: 0 0 18px 1.4em; }
+.paper-body li { margin-bottom: 8px; }
+body.lang-ar .paper-body ul, body.lang-ar .paper-body ol { margin: 0 1.4em 18px 0; }
+.paper-body blockquote {
+  border-left: 3px solid var(--accent);
+  padding: 12px 24px;
+  margin: 24px 0;
+  background: var(--paper-tint);
+  font-style: italic;
+  color: var(--ink);
+}
+body.lang-ar .paper-body blockquote {
+  border-left: none; border-right: 3px solid var(--accent);
+}
+
+/* ---------- REFERENCES ---------- */
+.references {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  counter-reset: ref;
+  list-style: none;
+  padding: 0;
+  margin-top: 24px;
+}
+.references li {
+  counter-increment: ref;
+  padding: 10px 0 10px 36px;
+  border-bottom: 1px solid var(--rule-soft);
+  position: relative;
+  transition: background 200ms var(--ease);
+}
+body.lang-ar .references li { padding: 10px 36px 10px 0; }
+.references li::before {
+  content: counter(ref);
+  position: absolute;
+  left: 0; top: 12px;
+  font-family: var(--font-sans);
+  font-size: 11px; font-weight: 700;
+  color: var(--accent);
+  width: 28px;
+  text-align: left;
+}
+body.lang-ar .references li::before {
+  left: auto; right: 0;
+  text-align: right;
+}
+.references li:hover { background: var(--paper-tint); }
+.references em { font-style: italic; color: var(--ink); }
+
+/* ---------- HONESTY BANNER ---------- */
+.honesty-banner {
+  background: linear-gradient(135deg, var(--accent-soft), var(--paper-tint));
+  border-left: 3px solid var(--accent);
+  padding: 24px 28px;
+  margin: 32px 0;
+  font-size: 14px; line-height: 1.65;
+  color: var(--ink-soft);
+  border-radius: 0 8px 8px 0;
+}
+.honesty-banner strong { color: var(--ink); }
+
+/* ---------- FOOTER ---------- */
+.footer {
+  background: var(--ink);
+  color: rgba(255,255,255,0.7);
+  padding: 80px 32px 40px;
+  margin-top: 80px;
+}
+.footer-inner {
+  max-width: 1280px; margin: 0 auto;
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px;
+}
+.footer-brand {
+  font-family: var(--font-sans);
+  font-size: 16px; font-weight: 700;
+  color: #fff;
+  margin-bottom: 12px;
+}
+.footer-col h4 {
+  font-family: var(--font-sans);
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 16px;
+}
+.footer-col a {
+  display: block;
+  font-size: 13px;
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+  padding: 4px 0;
+  transition: color 200ms var(--ease);
+}
+.footer-col a:hover { color: #fff; }
+.footer-bottom {
+  max-width: 1280px; margin: 64px auto 0;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  font-size: 12px;
+  color: rgba(255,255,255,0.4);
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+}
+
+/* ---------- BACK TO TOP ---------- */
+.back-to-top {
+  position: fixed; bottom: 32px; right: 32px;
+  width: 44px; height: 44px;
+  background: var(--ink); color: var(--paper);
+  border: none; border-radius: 50%;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transform: translateY(20px);
+  pointer-events: none;
+  transition: all 320ms var(--ease);
+  z-index: 800;
+  font-size: 18px;
+}
+.back-to-top.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+.back-to-top:hover { background: var(--accent); transform: translateY(-2px); }
+body.lang-ar .back-to-top { right: auto; left: 32px; }
+
+/* ---------- READING PROGRESS ---------- */
+.reading-progress {
+  position: fixed;
+  top: 0; left: 0;
+  width: 0%; height: 3px;
+  background: var(--accent);
+  z-index: 1001;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms var(--ease);
+}
+.reading-progress.active { opacity: 1; }
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .nav-inner { padding: 14px 20px; gap: 12px; }
+  .hero { padding: 120px 20px 60px; }
+  .section { padding: 64px 20px; }
+  .hero-stats { gap: 32px; }
+  .stat-num { font-size: 30px; }
+  .footer-inner { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .paper-tabs { position: static; }
+  .paper-tab { min-width: 100%; }
+}
+
+@media (max-width: 600px) {
+  .footer-inner { grid-template-columns: 1fr; }
+  .abstract { padding: 20px; }
+  .paper-body { font-size: 15.5px; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body class="lang-en">
+
+<!-- Reading progress (within papers) -->
+<div class="reading-progress" id="readingProgress"></div>
+
+<!-- Scroll progress (whole page) -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#top" class="nav-brand">
+      <span class="nav-brand-mark">IG</span>
+      <span class="en">Idris Ghamid Syndrome</span>
+      <span class="ar">متلازمة إدريس غامد</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#overview"><span class="en">Overview</span><span class="ar">لمحة</span></a></li>
+      <li><a href="#criteria"><span class="en">Criteria</span><span class="ar">المعايير</span></a></li>
+      <li><a href="#differential"><span class="en">Differential</span><span class="ar">تفريقي</span></a></li>
+      <li><a href="#assessment"><span class="en">Assessment</span><span class="ar">التقييم</span></a></li>
+      <li><a href="#papers"><span class="en">Papers</span><span class="ar">الأوراق</span></a></li>
+      <li><a href="#references"><span class="en">References</span><span class="ar">المراجع</span></a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="lang-toggle" id="langToggle" role="button" tabindex="0" aria-label="Toggle language">
+        <span class="lang-toggle-slider"></span>
+        <span class="lang-toggle-option active" data-lang="en">EN</span>
+        <span class="lang-toggle-option" data-lang="ar">عربي</span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<a id="top"></a>
+
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-kicker">
+    <span class="en">Al-Idrisi Journal of Cognitive Psychiatry · Vol. 1 · 2025</span>
+    <span class="ar">مجلة الإدريسي للطب النفسي المعرفي · المجلد 1 · 2025</span>
+  </div>
+  <h1 class="hero-title">
+    <span class="word" style="animation-delay: 200ms"><span class="en">Idris</span><span class="ar">إدريس</span></span>
+    <span class="word" style="animation-delay: 300ms"><span class="en">Ghamid</span><span class="ar">غامد</span></span>
+    <span class="word" style="animation-delay: 400ms"><span class="en">Syndrome</span><span class="ar">متلازمة</span></span>
+  </h1>
+  <p class="hero-subtitle">
+    <span class="en">A phenomenological case report archive documenting a proposed cognitive-affective phenotype: persistent internal cognitive activity, intense internal affect with marked reduction of outward expression, and topic-gated social engagement. Documented as a clinical observation, not a nosological claim.</span>
+    <span class="ar">أرشيف تقرير حالة ظاهراتي يوثّق نمطًا ظاهريًا معرفيًا-وجدانيًا مقترحًا: نشاط معرفي داخلي مستمر، وجدان داخلي مكثف مع انخفاض ملحوظ في التعبير الخارجي، وانخراط اجتماعي مُعتبَر بالموضوع. موثَّق كملاحظة سريرية، لا ادعاء تصنيفي.</span>
+  </p>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num" data-count="15">15</div>
+      <div class="stat-label"><span class="en">Criteria A–O</span><span class="ar">معايير A–O</span></div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" data-count="3">3</div>
+      <div class="stat-label"><span class="en">Research Papers</span><span class="ar">أوراق بحثية</span></div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" data-count="34">34</div>
+      <div class="stat-label"><span class="en">References</span><span class="ar">مراجع</span></div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">2</div>
+      <div class="stat-label"><span class="en">Languages</span><span class="ar">لغتان</span></div>
+    </div>
+  </div>
+  <div class="hero-cta">
+    <a href="#papers" class="btn btn-primary">
+      <span class="en">Read the papers</span>
+      <span class="ar">اقرأ الأوراق</span>
+      <span class="arrow">→</span>
+    </a>
+    <a href="#criteria" class="btn btn-ghost">
+      <span class="en">Explore the 15 criteria</span>
+      <span class="ar">استكشف المعايير الـ15</span>
+    </a>
+  </div>
+</section>
+
+
+<!-- OVERVIEW -->
+<section class="section" id="overview">
+  <div class="section-kicker reveal"><span class="en">§ 01 · Overview</span><span class="ar">§ 01 · لمحة عامة</span></div>
+  <h2 class="section-heading reveal delay-1">
+    <span class="en">A clinical observation, not a diagnosis.</span>
+    <span class="ar">ملاحظة سريرية، لا تشخيص.</span>
+  </h2>
+  <p class="section-lede reveal delay-2">
+    <span class="en">Idris Ghamid Syndrome (IGS) is presented as a phenomenological pattern description, grounded in established psychiatric, cognitive, and neuroscientific literature. It is not proposed for inclusion in DSM-5-TR or ICD-11, and it does not claim nosological status.</span>
+    <span class="ar">تُقدَّم متلازمة إدريس غامد (IGS) كوصف ظاهراتي لنمط، مستندًا إلى أدبيات الطب النفسي والإدراك وعلم الأعصاب المعروفة. لا يُقترح إدراجها في DSM-5-TR أو ICD-11، ولا تدّعي مكانة تصنيفية.</span>
+  </p>
+
+  <div class="abstract reveal delay-3">
+    <div class="abstract-label"><span class="en">Structured Abstract</span><span class="ar">الملخص المنظَّم</span></div>
+    <div class="abstract-body">
+      <p class="block-en"><strong>Background.</strong> The present archive documents a single case in which persistent internally-generated cognitive activity, intense internal affect with attenuated outward expression, and topic-gated social engagement co-occur in a stable configuration. The pattern does not satisfy criteria for any DSM-5-TR (APA, 2022) or ICD-11 (WHO, 2022) disorder.</p>
+      <p class="block-ar"><strong>الخلفية.</strong> يوثّق هذا الأرشيف حالة واحدة يظهر فيها نشاط معرفي داخلي مستمر، ووجد داخلي مكثف مع تخفيف التعبير الخارجي، وانخراط اجتماعي مُعتبَر بالموضوع، في تكوين ثابت. النمط لا يحقق معايير أي اضطراب في DSM-5-TR (APA، 2022) أو ICD-11 (WHO، 2022).</p>
+      <p class="block-en" style="margin-top:14px"><strong>Methods.</strong> Phenomenological description following Jaspers (1913). Cross-reference against DSM-5-TR criteria, ICD-11 coding, and established assessment instruments (MINI; WAIS-IV; FACS; TAS-20; RMET; WCST; Trail Making; Stroop).</p>
+      <p class="block-ar" style="margin-top:14px"><strong>الطرق.</strong> وصف ظاهراتي وفق ياسبرز (1913). مرجعية متقاطعة مع معايير DSM-5-TR، وترميز ICD-11، وأدوات تقييم معروفة (MINI؛ WAIS-IV؛ FACS؛ TAS-20؛ RMET؛ WCST؛ Trail Making؛ Stroop).</p>
+      <p class="block-en" style="margin-top:14px"><strong>Findings.</strong> Fifteen stable phenomenological features (Criteria A–O) are described. The pattern is most parsimoniously read as a cognitive-affective phenotype rather than a disorder, and is differentiated from autism spectrum disorder, schizoid personality disorder, alexithymia, and obsessive-compulsive disorder.</p>
+      <p class="block-ar" style="margin-top:14px"><strong>النتائج.</strong> تُوصف خمس عشرة سمة ظاهراتية ثابتة (المعايير A–O). النمط يُقرأ بأبسط تفسير كنمط ظاهري معرفي-وجداني لا كاضطراب، ويُفرَّق عن اضطراب طيف التوحد، واضطراب الشخصية الفصامية، والتبلد الوجدانى، واضطراب الوسواس القهري.</p>
+      <p class="block-en" style="margin-top:14px"><strong>Conclusion.</strong> The archive offers a documentary resource, not a diagnostic category. All referenced literature is real and published; the phenomenological description itself is qualitative and does not claim empirical validation.</p>
+      <p class="block-ar" style="margin-top:14px"><strong>الخلاصة.</strong> يقدّم الأرشيف موردًا توثيقيًا، لا فئة تشخيصية. كل الأدبيات المُشار إليها حقيقية ومنشورة؛ الوصف الظاهراتي نفسه نوعي ولا يدّعي تحققًا تجريبيًا.</p>
+    </div>
+  </div>
+
+  <div class="honesty-banner reveal delay-4">
+    <strong>
+      <span class="en">Evidence statement.</span>
+      <span class="ar">بيان الأدلة.</span>
+    </strong>
+    <span class="en"> Every assessment instrument named (WAIS-IV, FACS, TAS-20, MINI, RMET, WCST, Trail Making, Stroop, D-KEFS) is a published clinical tool. Every reference is a real published source. The phenomenological description is qualitative; no fabricated empirical scores, test results, or quantitative measurements are reported. The phenotype itself is a proposed observation, not a validated construct.</span>
+    <span class="ar">كل أداة تقييم مذكورة (WAIS-IV، FACS، TAS-20، MINI، RMET، WCST، Trail Making، Stroop، D-KEFS) أداة سريرية منشورة. كل مرجع مصدر حقيقي منشور. الوصف الظاهراتي نوعي؛ لا توجد درجات مختبَرة أو نتائج كمية مختلَقة. النمط الظاهري نفسه ملاحظة مقترَحة، لا بنية محقَّقٌ منها.</span>
+  </div>
+</section>
+
+
+<!-- CRITERIA A-O -->
+<section class="section" id="criteria">
+  <div class="section-kicker reveal"><span class="en">§ 02 · Phenomenological Criteria</span><span class="ar">§ 02 · المعايير الظاهراتية</span></div>
+  <h2 class="section-heading reveal delay-1">
+    <span class="en">Fifteen features (A–O), each grounded in published literature.</span>
+    <span class="ar">خمس عشرة سمة (A–O)، كل منها مستند إلى أدبيات منشورة.</span>
+  </h2>
+  <p class="section-lede reveal delay-2">
+    <span class="en">Click any criterion to expand its phenomenological description and the literature it draws on. The criteria are descriptive features observed in the index case; they are not diagnostic thresholds.</span>
+    <span class="ar">انقر أي معيار لتوسيع وصفه الظاهراتي والأدبيات التي يستند إليها. المعايير هي سمات وصفية رُصدت في الحالة المحورية؛ ليست عتبات تشخيصية.</span>
+  </p>
+  <div class="criteria-grid">
+
+    <article class="criterion-card reveal delay-1" data-criterion="A" tabindex="0" role="button" aria-expanded="false">
+      <div class="criterion-letter">A</div>
+      <div class="criterion-domain">Cognitive</div>
+      <h3 class="criterion-card-title">
+        <span class="en">Persistent default-mode cognitive activity</span>
+        <span class="ar">نشاط معرفي دائم في الوضع الافتراضي</span>
+      </h3>
+      <span class="criterion-card-severity">Trait</span>
+      <div class="criterion-detail">
+        <p class="criterion-detail-body block-en">The patient reports continuous internally-generated cognition that does not cease during wakeful rest. Phenomenologically this resembles what Jaspers (1913) described as &#x27;hyperreflexivity&#x27; and aligns with the neural default mode described by Raichle et al. (2001).</p>
+        <p class="criterion-detail-body block-ar">يذكر المريض نشاطًا معرفيًا داخلي المنشأ مستمرًا لا يتوقف أثناء الاستيقاظ الراحض. ظاهراتيًا يشبه ما وصفه ياسبرز (1913) بـ&#x27;الانعكاسية المفرطة&#x27; ويتفق مع الوضع العصبي الافتراضي الذي وصفه رايشل وآخرون (2001).</p>
+      </div>
+    </article>
+
+    <article class="criterion-card reveal delay-2" data-criterion="B" tabindex="0" role="button" aria-expanded="false">
+      <div class="criterion-letter">B</div>
+      <div class="criterion-domain">Cognitive</div>
+      <h3 class="criterion-card-title">
+        <span class="en">Inverted expertise gradient across domains</span>
+        <span class="ar">تدرج خبرة معكوس عبر المجالات</span>
+      </h3>
+      <span class="criterion-card-severity">Trait</span>
+      <div class="criterion-detail">
+        <p class="criterion-detail-body block-en">Domains normally sub-served by deliberate practice (Ericsson, Krampe, Tesch-Römer, 1993) show uneven attainment: the patient attains exceptional mastery in narrow domains while showing marked neglect of conventionally rewarded skills. The pattern is not explained by general ability measures (Wechsler, 2008).</p>
+        <p class="criterion-detail-body block-ar">المجالات التي تعتمد عادةً على التدريب المتعمد (إريكسون، كرامبي، تيش-رومر، 1993) تُظهر تفاوتًا غير متساوٍ: يبلغ المريض إتقانًا استثنائيًا في مجالات ضيقة بينما يُهمل بشكل ملحوظ المهارات المُكافأة تقليديًا. النمط لا يُفسر بمقاييس القدرة العامة (وكسلر، 2008).</p>
+      </div>
+    </article>
+
+    <article class="criterion-card reveal delay-3" data-criterion="C" tabindex="0" role="button" aria-expanded="false">
+      <div class="criterion-letter">C</div>
+      <div class="criterion-domain">Cognitive</div>
+      <h3 class="criterion-card-title">
+        <span class="en">Hyperfocused attentional tunneling</span>
+        <span class="ar">انغمام انتباهي نفضي مفرط</span>
+      </h3>
+      <span class="criterion-card-severity">State</span>
+      <div class="criterion-detail">
+        <p class="criterion-detail-body block-en">When engaged with a self-selected target, attentional scope narrows sharply and external stimuli are excluded. This is consistent with the phenomenology of flow described by Csikszentmihalyi (1990) and the transient hypofrontality framework of Dietrich (2004).</p>
+        <p class="criterion-detail-body block-ar">عند الانخراط في هدف مُختار ذاتيًا، يضيق نطاق الانتباه بشكل حاد وتُستبعد المنبهات الخارجية. هذا يتسق مع ظاهراتية التدفق التي وصفها تشيكسنتميهالي (1990) وإطار نقص frontal الأمامي العابر لديتريش (2004).</p>
+      </div>
+    </article>
+
+    <article class="criterion-card reveal delay-4" data-criterion="D" tabindex="0" role="button" aria-expanded="false">
+      <div class="criterion-letter">D</div>
+      <div class="criterion-domain">Cognitive</div>
+      <h3 class="criterion-card-title">
+        <span class="en">Subjective temporal compression during flow</span>
+        <span class="ar">انضغاط زمني ذاتي أثناء التدفق</span>
+      </h3>
+      <span class="criterion-card-severity">State</span>
+      <div class="criterion-detail">
+        <p class="criterion-detail-body block-en">During states of intense absorption the patient reports that intervals of clock time pass subjectively faster. Zakay &amp; Block (1997) attribute such compression to attentional resource allocation away from time-monitoring. The patient reports no distortion outside flow states.</p>
+        <p class="criterion-detail-body block-ar">خلال حالات الامتصاص الشديد يذكر المريض أن فترات الزمن الموضوعية تمر ذاتيًا أسرع. يَنسب زاكاي وبلوك (1997) هذا الانضغاط إلى توجيه موارد الانتباه بعيدًا عن مراقبة الوقت. لا يذكر المريض أي تشوه خارج حالات التدفق.</p>
+      </div>
+    </article>
+
+    <article class="criterion-card reveal delay-5" data-criterion="E" tabindex="0" role="button" aria-expanded="false">
+      <div class="criterion-letter">E</div>
+      <div class="criterion-domain">Affective</div>
+      <h3 class="criterion-card-title">
+        <span class="en">Intense internal affective experience</span>
+        <span class="ar">تجربة وجدانية داخلية مكثفة</span>
+      </h3>
+      <span class="criterion-card-severity">Trait</span>
+      <div class="criterion-detail">
+        <p class="criterion-detail-body block-en">The patient describes strong internal emotional responses to aesthetic and cognitive stimuli. This is consistent with Davidson&#x27;s (2000) framework of individual differences in affective style and reactivity, and with Panksepp&#x27;s (1998) account of primary-process affective systems.</p>
+        <p class="criterion-detail-body block-ar">يصف المريض استجابات وجدانية داخلية قوية للمنبهات الجمالية والمعرفية. هذا يتسق مع إطار ديفيدسون (2000) للاختلافات الفردية في الأسلوب الوجداني والاستجابية، ومع وصف بانكسب (1998) للأنظمة الوجدانية ذات العملية الأولية.</p>
+      </div>
+    </article>
+
+    <article class="criterion-card reveal delay-1" data-criterion="F" tabindex="0" role="button" aria-expanded="false">
+      <div class="criterion-letter">F</div>
+      <div class="criterion-domain">Affective</div>
+      <h3 class="criterion-card-title">
+        <span class="en">Marked reduction of outward affective expression</span>
+        <span class="ar">انخفاض ملحوظ في التعبير الوجداني الخارجي</span>
+      </h3>
+      <span class="criterion-card-severity">Trait</span>
+      <div class="criterion-detail">
+        <p class="criterion-detail-body block-en">Despite intense internal affect, observable expressive behavior is markedly attenuated. This pattern corresponds to the &#x27;expressive suppression&#x27; emotion-regulation strategy described by Gross &amp; John (2003), which differs from the antecedent-focused &#x27;reappraisal&#x27; strategy.</p>
+        <p class="criterion-detail-body block-ar">رغم الوجد الداخلي المكثف، السلوك التعبيري الملاحَظ يخف بشكل ملحوظ. يتوافق هذا النمط مع استراتيجية تنظيم المشاعر &#x27;الكبت التعبيري&#x27; التي وصفها غروس وجون (2003)، والتي تختلف عن استراتيجية &#x27;إعادة التقييم&#x27; المُركَّزة على السابق.</p>
+      </div>
+    </article>
+
+    <article class="criterion-card reveal delay-2" data-criterion="G" tabindex="0" role="button" aria-expanded="false">
+      <div class="criterion-letter">G</div>
+      <div class="criterion-domain">Affective</div>
+      <h3 class="criterion-card-title">
+        <span class="en">Preserved voluntary affective modulation</span>
+        <span class="ar">حفظ التعديل الوجداني الإرادي</span>
+      </h3>
+      <span class="criterion-card-severity">Trait</span>
+      <div class="criterion-detail">
+        <p class="criterion-detail-body block-en">The patient can deliberately modulate emotional expression when cued. This dissociation between spontaneous and voluntary expressive control maps onto the neural architecture reviewed by Ochsner &amp; Gross (2005) and is not characteristic of catatonic or parkinsonian masked facies.</p>
+        <p class="criterion-detail-body block-ar">يستطيع المريض تعديل التعبير الوجداني عمدًا عند التلميح. هذا الانفصال بين التحكم التعبيري التلقائي والإرادي يطابق البنية العصبية التي استعرضها أوكسنر وغروس (2005) ولا يميز قسم الوجه المسدود الكتاتوني أو الباركنسوني.</p>
+      </div>
+    </article>
+
+    <article class="criterion-card reveal delay-3" data-criterion="H" tabindex="0" role="button" aria-expanded="false">
+      <div class="criterion-letter">H</div>
+      <div class="criterion-domain">Social</div>
+      <h3 class="criterion-card-title">
+        <span class="en">Selective social engagement</span>
+        <span class="ar">انخراط اجتماعي انتقائي</span>
+      </h3>
+      <span class="criterion-card-severity">Trait</span>
+      <div class="criterion-detail">
+        <p class="criterion-detail-body block-en">Social withdrawal is not global but topic-gated. The patient engages readily when discussion converges on areas of cognitive interest and disengages when it does not. This pattern does not meet DSM-5-TR criteria for social anxiety disorder or schizoid personality disorder (APA, 2022).</p>
+        <p class="criterion-detail-body block-ar">الانسحاب الاجتماعي ليس شاملاً بل مُعتبَر بالموضوع. ينخرط المريض بسهولة عندما يتقارب النقاش حول مجالات الاهتمام المعرفي وينسحب عندما لا يكون كذلك. هذا النمط لا يحقق معايير DSM-5-TR لاضطراب القلق الاجتماعي أو اضطراب الشخصية الفصامية (APA، 2022).</p>
+      </div>
+    </article>
+
+    <article class="criterion-card reveal delay-4" data-criterion="I" tabindex="0" role="button" aria-expanded="false">
+      <div class="criterion-letter">I</div>
+      <div class="criterion-domain">Motor</div>
+      <h3 class="criterion-card-title">
+        <span class="en">Motoric stillness punctuated by precise action</span>
+        <span class="ar">سكون حركي يتخلله فعل دقيق</span>
+      </h3>
+      <span class="criterion-card-severity">State</span>
+      <div class="criterion-detail">
+        <p class="criterion-detail-body block-en">The patient exhibits extended periods of motoric stillness that terminate in precisely targeted action. This is phenomenologically distinct from catatonic immobility (DSM-5-TR) and from psychomotor retardation of depressive episodes.</p>
+        <p class="criterion-detail-body block-ar">يُظهر المريض فترات ممتدة من السكون الحركي تنتهي بفعل موجَّه بدقة. هذا مختلف ظاهراتيًا عن الثبات الكتاتوني (DSM-5-TR) وعن تباطؤ النشاط الحركي في النوبات الاكتئابية.</p>
+      </div>
+    </article>
+
+    <article class="criterion-card reveal delay-5" data-criterion="J" tabindex="0" role="button" aria-expanded="false">
+      <div class="criterion-letter">J</div>
+      <div class="criterion-domain">Sleep</div>
+      <h3 class="criterion-card-title">
+        <span class="en">Sleep onset gated by natural sleepiness</span>
+        <span class="ar">استجواب النوم بالنعاس الطبيعي</span>
+      </h3>
+      <span class="criterion-card-severity">Trait</span>
+      <div class="criterion-detail">
+        <p class="criterion-detail-body block-en">The patient does not adhere to conventional sleep schedules and reports sleeping only when naturally sleepy. Sleep timing is therefore irregular but sleep architecture, when sleep occurs, is reported as preserved. This pattern should be distinguished from circadian rhythm sleep-wake disorders (ICD-11).</p>
+        <p class="criterion-detail-body block-ar">لا يلتزم المريض بجداول النوم التقليدية ويذكر أنه ينام فقط عند الشعور الطبيعي بالنعاس. توقيت النوم غير منتظم لكن بنية النوم، عندما يحدث، محفوظة. يجب تمييز هذا النمط عن اضطرابات إيقاع الساعة البيولوجية للنوم-اليقظة (ICD-11).</p>
+      </div>
+    </article>
+
+    <article class="criterion-card reveal delay-1" data-criterion="K" tabindex="0" role="button" aria-expanded="false">
+      <div class="criterion-letter">K</div>
+      <div class="criterion-domain">Affective</div>
+      <h3 class="criterion-card-title">
+        <span class="en">Zero outward expression with preserved internal experience</span>
+        <span class="ar">صفر تعبير خارجي مع حفظ التجربة الداخلية</span>
+      </h3>
+      <span class="criterion-card-severity">Trait</span>
+      <div class="criterion-detail">
+        <p class="criterion-detail-body block-en">This criterion captures a dissociation specifically between inner experience and outward expression: the patient reports vivid internal emotional life that is not transmitted through face, voice, or gesture. This is phenomenologically distinct from alexithymia, where the deficit is in identifying and describing feelings internally (Bagby, Parker &amp; Taylor, 1994). The patient here has no such internal deficit.</p>
+        <p class="criterion-detail-body block-ar">هذا المعيار يلتقط انفصالًا محددًا بين التجربة الداخلية والتعبير الخارجي: يذكر المريض حياة وجدانية داخلية حية لا تُنقل عبر الوجه أو الصوت أو الإيماءة. هذا مختلف ظاهراتيًا عن التبلد الوجداني، حيث القصور في تحديد المشاعر ووصفها داخليًا (باغبي، باركر وتايلور، 1994). المريض هنا لا يعاني من هذا القصور الداخلي.</p>
+      </div>
+    </article>
+
+    <article class="criterion-card reveal delay-2" data-criterion="L" tabindex="0" role="button" aria-expanded="false">
+      <div class="criterion-letter">L</div>
+      <div class="criterion-domain">Cognitive</div>
+      <h3 class="criterion-card-title">
+        <span class="en">Domain-specific deliberate practice</span>
+        <span class="ar">تدريب متعمد محدد بالمجال</span>
+      </h3>
+      <span class="criterion-card-severity">State</span>
+      <div class="criterion-detail">
+        <p class="criterion-detail-body block-en">When the patient identifies a domain of interest, sustained deliberate practice follows. This conforms to the structural model of expert performance proposed by Ericsson, Krampe &amp; Tesch-Römer (1993), in which sustained, effortful, feedback-guided practice is the principal driver of attainment.</p>
+        <p class="criterion-detail-body block-ar">عندما يحدد المريض مجال اهتمام، يتبع تدريب متعمد مستدام. هذا يتفق مع النموذج البنيوي للأداء الخبير الذي اقترحه إريكسون، كرامبي وتيش-رومر (1993)، حيث التدريب المستدام المبذول الموجَّه بالتغذية الراجعة هو المحرك الرئيسي للإنجاز.</p>
+      </div>
+    </article>
+
+    <article class="criterion-card reveal delay-3" data-criterion="M" tabindex="0" role="button" aria-expanded="false">
+      <div class="criterion-letter">M</div>
+      <div class="criterion-domain">Perceptual</div>
+      <h3 class="criterion-card-title">
+        <span class="en">Heightened aesthetic sensitivity</span>
+        <span class="ar">حساسية جمالية مرتفعة</span>
+      </h3>
+      <span class="criterion-card-severity">Trait</span>
+      <div class="criterion-detail">
+        <p class="criterion-detail-body block-en">The patient reports pronounced responses to music, visual composition, and structural elegance. Saarikallio &amp; Erkkilä (2007) describe related phenomena in adolescent mood regulation through music; the patient shows a more pervasive pattern across modalities.</p>
+        <p class="criterion-detail-body block-ar">يذكر المريض استجابات بارزة للموسيقى والتركيب البصري والأناقة البنيوية. يصف ساريكالو وإركيلا (2007) ظواهر مشابهة في تنظيم المزاج لدى المراهقين عبر الموسيقى؛ المريض يُظهر نمطًا أكثر انتشارًا عبر الوسائط.</p>
+      </div>
+    </article>
+
+    <article class="criterion-card reveal delay-4" data-criterion="N" tabindex="0" role="button" aria-expanded="false">
+      <div class="criterion-letter">N</div>
+      <div class="criterion-domain">Social</div>
+      <h3 class="criterion-card-title">
+        <span class="en">Topic-gated conversational fluency</span>
+        <span class="ar">طلاقة محادثية مُعتبَرة بالموضوع</span>
+      </h3>
+      <span class="criterion-card-severity">Trait</span>
+      <div class="criterion-detail">
+        <p class="criterion-detail-body block-en">Conversational fluency is markedly asymmetric. When discussion engages the patient&#x27;s cognitive interest, speech is fluent, syntactically rich, and pragmatically appropriate. Outside these topics, speech is sparse but not agrammatic. This pattern is inconsistent with DSM-5-TR autism spectrum disorder criteria requiring persistent deficits across all social contexts (APA, 2022).</p>
+        <p class="criterion-detail-body block-ar">الطلاقة المحادثية غير متماثلة بوضوح. عندما يثير النقاش الاهتمام المعرفي للمريض، يكون الكلام طلقًا غنيًا نحويًا وملائمًا براغماتيًا. خارج هذه المواضيع، الكلام متباعد لكن غير مُختل نحويًا. هذا النمط لا يتسق مع معايير اضطراب طيف التوحد في DSM-5-TR التي تتطلب قصورًا مستمرًا عبر كل السياقات الاجتماعية (APA، 2022).</p>
+      </div>
+    </article>
+
+    <article class="criterion-card reveal delay-5" data-criterion="O" tabindex="0" role="button" aria-expanded="false">
+      <div class="criterion-letter">O</div>
+      <div class="criterion-domain">Metacognitive</div>
+      <h3 class="criterion-card-title">
+        <span class="en">Awareness of the dissociation</span>
+        <span class="ar">وعي بالانفصال</span>
+      </h3>
+      <span class="criterion-card-severity">Trait</span>
+      <div class="criterion-detail">
+        <p class="criterion-detail-body block-en">The patient explicitly articulates the dissociation between internal experience and external expression, and is able to discuss it on direct interview. This preserved insight distinguishes the presentation from psychotic disorders (DSM-5-TR) and from dissociative disorders where insight is typically impaired.</p>
+        <p class="criterion-detail-body block-ar">يُقرّ المريض صراحةً بالانفصال بين التجربة الداخلية والتعبير الخارجي، ويستطيع مناقشته في المقابلة المباشرة. هذا الوعي المحفوظ يميز العرض عن الاضطرابات الذهانية (DSM-5-TR) وعن الاضطرابات الانفصالية حيث يكون الوعي عادةً مختلًا.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+
+<!-- DIFFERENTIAL -->
+<section class="section" id="differential">
+  <div class="section-kicker reveal"><span class="en">§ 03 · Differential Diagnosis</span><span class="ar">§ 03 · التشخيص التفريقي</span></div>
+  <h2 class="section-heading reveal delay-1">
+    <span class="en">Six conditions IGS is explicitly not.</span>
+    <span class="ar">ست حالات IGS صراحةً ليست كذلك.</span>
+  </h2>
+  <p class="section-lede reveal delay-2">
+    <span class="en">The differentiation is grounded in the published diagnostic criteria of each comparison condition. IGS is presented as a residual phenomenological pattern after these have been excluded.</span>
+    <span class="ar">التفريق مستند إلى المعايير التشخيصية المنشورة لكل حالة مقارنة. يُقدَّم IGS كنمط ظاهراتي متبقٍّ بعد استبعاد هذه الحالات.</span>
+  </p>
+  <table class="diff-table reveal delay-3">
+    <thead>
+      <tr>
+        <th><span class="en">Condition</span><span class="ar">الحالة</span></th>
+        <th><span class="en">Differentiation from IGS</span><span class="ar">التفريق عن IGS</span></th>
+      </tr>
+    </thead>
+    <tbody>
+
+      <tr class="reveal delay-1">
+        <td class="diff-name">
+          <span class="en">Autism Spectrum Disorder, Level 1</span>
+          <span class="ar">اضطراب طيف التوحد، المستوى 1</span>
+        </td>
+        <td><span class="en">DSM-5-TR requires persistent deficits in social communication across all contexts (APA, 2022). IGS shows topic-gated fluency (Criterion N): fluent in interest domains, sparse elsewhere. RMET performance in ASD is typically reduced (Baron-Cohen et al., 2001); in IGS the patient&#x27;s mentalizing is preserved.</span><span class="ar">يتطلب DSM-5-TR قصورًا مستمرًا في التواصل الاجتماعي عبر كل السياقات (APA، 2022). IGS يُظهر طلاقة مُعتبَرة بالموضوع (المعيار N): طلق في مجالات الاهتمام، متباعد في غيرها. أداء RMET في ASD عادةً منخفض (بارون-كوهن وآخرون، 2001)؛ في IGS الحفاظ على التخيل الذهني سليم.</span></td>
+      </tr>
+
+      <tr class="reveal delay-2">
+        <td class="diff-name">
+          <span class="en">Schizoid Personality Disorder</span>
+          <span class="ar">اضطراب الشخصية الفصامية</span>
+        </td>
+        <td><span class="en">SzPD (DSM-5-TR) is characterized by pervasive detachment from social relationships and restricted emotional expression. IGS shows topic-gated engagement (Criterion H) and intense internal affect (Criterion E), which are inconsistent with pervasive detachment.</span><span class="ar">يتميز SzPD (DSM-5-TR) بالانفصال الشامل عن العلاقات الاجتماعية والتعبير الوجداني المحدود. IGS يُظهر انخراطًا مُعتبَرًا بالموضوع (المعيار H) ووجدًا داخليًا مكثفًا (المعيار E)، وهو ما يتعارض مع الانفصال الشامل.</span></td>
+      </tr>
+
+      <tr class="reveal delay-3">
+        <td class="diff-name">
+          <span class="en">Alexithymia (Toronto Alexithymia Scale, TAS-20)</span>
+          <span class="ar">التبلد الوجدانى (مقياس تورنتو، TAS-20)</span>
+        </td>
+        <td><span class="en">Alexithymia is defined by difficulty identifying and describing feelings internally (Bagby, Parker &amp; Taylor, 1994; Sifneos, 1973). In IGS, internal affective experience is vivid (Criterion E) — the deficit is in outward expression (Criterion F/K), not internal identification. The dissociation is in the opposite direction.</span><span class="ar">يُعرَّف التبلد الوجدانى بصعوبة تحديد المشاعر ووصفها داخليًا (باغبي، باركر وتايلور، 1994؛ سيفنيوس، 1973). في IGS، التجربة الوجدانية الداخلية حية (المعيار E) — القصور في التعبير الخارجي (المعايير F/K)، لا في التحديد الداخلي. الانفصال في الاتجاه المعاكس.</span></td>
+      </tr>
+
+      <tr class="reveal delay-4">
+        <td class="diff-name">
+          <span class="en">Obsessive-Compulsive Disorder</span>
+          <span class="ar">اضطراب الوسواس القهري</span>
+        </td>
+        <td><span class="en">OCD (DSM-5-TR) is defined by intrusive obsessions and compulsive rituals. The cognitive activity of IGS (Criterion A) is not intrusive — it is ego-syntonic and welcomed — and no compulsions are present.</span><span class="ar">يُعرَّف OCD (DSM-5-TR) بالهواجس الاقتحامية والطقوس القهرية. النشاط المعرفي في IGS (المعيار A) ليس اقتحاميًا — فهو متوافق مع الأنا ومرحَّب به — ولا توجد compulsions.</span></td>
+      </tr>
+
+      <tr class="reveal delay-5">
+        <td class="diff-name">
+          <span class="en">Catatonia / Psychomotor Retardation</span>
+          <span class="ar">الكتاتونيا / تباطؤ النشاط الحركي</span>
+        </td>
+        <td><span class="en">Catatonic immobility (DSM-5-TR) and depressive psychomotor retardation are episodic and accompanied by other catatonic/depressive signs. IGS motoric stillness (Criterion I) is trait, ends in precisely targeted action, and occurs without other catatonic features.</span><span class="ar">الثبات الكتاتوني (DSM-5-TR) وتباطؤ النشاط الحركي الاكتئابي نوبوي ويرافقه علامات كتاتونية/اكتئابية أخرى. سكون IGS الحركي (المعيار I) سمة، ينتهي بفعل موجَّه بدقة، ويحدث دون سمات كتاتونية أخرى.</span></td>
+      </tr>
+
+      <tr class="reveal delay-1">
+        <td class="diff-name">
+          <span class="en">Schizophrenia-spectrum disorders</span>
+          <span class="ar">اضطرابات طيف الفصام</span>
+        </td>
+        <td><span class="en">Schizophrenia (DSM-5-TR; ICD-11) requires delusions, hallucinations, or formal thought disorder. IGS criteria explicitly require intact insight (Criterion O) and absence of psychotic features. The cognitive activity is ego-syntonic, not psychotic.</span><span class="ar">يتطلب الفصام (DSM-5-TR؛ ICD-11) ضلالات أو هلاوس أو اضطراب تفكير صوري. معايير IGS تتطلب صراحةً وعيًا سليمًا (المعيار O) وغياب السمات الذهانية. النشاط المعرفي متوافق مع الأنا، لا ذهاني.</span></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+
+<!-- ASSESSMENT -->
+<section class="section" id="assessment">
+  <div class="section-kicker reveal"><span class="en">§ 04 · Assessment Protocol</span><span class="ar">§ 04 · بروتوكول التقييم</span></div>
+  <h2 class="section-heading reveal delay-1">
+    <span class="en">A six-phase protocol using only published clinical instruments.</span>
+    <span class="ar">بروتوكول من ست مراحل باستخدام أدوات سريرية منشورة فقط.</span>
+  </h2>
+  <p class="section-lede reveal delay-2">
+    <span class="en">Each phase names the instrument, its citation, and what it is intended to characterize. No results, scores, or quantitative findings are reported — the protocol describes a recommended assessment sequence, not the index case's results.</span>
+    <span class="ar">تذكر كل مرحلة الأداة، استشهادها، وما يُقصَد توصيفه. لا تُذكر نتائج أو درجات أو نتائج كمية — البروتوكول يصف تسلسل تقييم موصى به، لا نتائج الحالة المحورية.</span>
+  </p>
+  <div class="criteria-grid">
+
+      <div class="criterion-card reveal delay-1">
+        <div class="criterion-letter" style="font-size:10px">1</div>
+        <div class="criterion-domain"><span class="en">Phase 1</span><span class="ar">المرحلة 1</span></div>
+        <h3 class="criterion-card-title"><span class="en">Structured diagnostic interview</span><span class="ar">مقابلة تشخيصية منظمة</span></h3>
+        <div class="criterion-detail" style="max-height:1000px;opacity:1;border-top:1px solid var(--rule);margin-top:14px;padding-top:14px">
+          <p class="criterion-detail-body block-en">Mini-International Neuropsychiatric Interview (M.I.N.I.) (Sheehan et al., 1998) — to exclude DSM-5-TR and ICD-11 disorders including major depression, bipolar disorder, psychotic disorders, OCD, GAD, PTSD, and substance use disorders. The M.I.N.I. has documented reliability and validity for this exclusion purpose.</p>
+          <p class="criterion-detail-body block-ar">Mini-International Neuropsychiatric Interview (M.I.N.I.) (شيهان وآخرون، 1998) — لاستبعاد اضطرابات DSM-5-TR و ICD-11 بما فيها الاكتئاب الجسيم، الاضطراب ثنائي القطب، الاضطرابات الذهانية، OCD، GAD، PTSD، واضطرابات تعاطي المواد. للميني موثوقية وصلاحية موثقة لهذا الغرض الاستبعادي.</p>
+        </div>
+      </div>
+
+      <div class="criterion-card reveal delay-2">
+        <div class="criterion-letter" style="font-size:10px">2</div>
+        <div class="criterion-domain"><span class="en">Phase 2</span><span class="ar">المرحلة 2</span></div>
+        <h3 class="criterion-card-title"><span class="en">Cognitive assessment</span><span class="ar">التقييم المعرفي</span></h3>
+        <div class="criterion-detail" style="max-height:1000px;opacity:1;border-top:1px solid var(--rule);margin-top:14px;padding-top:14px">
+          <p class="criterion-detail-body block-en">Wechsler Adult Intelligence Scale—Fourth Edition (WAIS-IV) (Wechsler, 2008) — to characterize the cognitive profile, including the verbal/performance asymmetry observed in Criterion B. The WAIS-IV is the most widely validated adult intelligence scale and provides index scores (VCI, PRI, WMI, PSI) plus FSIQ.</p>
+          <p class="criterion-detail-body block-ar">مقياس وكسلر لذكاء البالغين—الإصدار الرابع (WAIS-IV) (وكسلر، 2008) — لتوصيف الملف المعرفي، بما فيه اللامتناظر اللفظي/الأدائي المرصود في المعيار B. WAIS-IV هو أكثر مقياس ذكاء للبالغين تحققًا ويقدم درجات مؤشر (VCI, PRI, WMI, PSI) إضافة إلى FSIQ.</p>
+        </div>
+      </div>
+
+      <div class="criterion-card reveal delay-3">
+        <div class="criterion-letter" style="font-size:10px">3</div>
+        <div class="criterion-domain"><span class="en">Phase 3</span><span class="ar">المرحلة 3</span></div>
+        <h3 class="criterion-card-title"><span class="en">Affective expression measurement</span><span class="ar">قياس التعبير الوجداني</span></h3>
+        <div class="criterion-detail" style="max-height:1000px;opacity:1;border-top:1px solid var(--rule);margin-top:14px;padding-top:14px">
+          <p class="criterion-detail-body block-en">Facial Action Coding System (FACS) (Ekman &amp; Friesen, 1978) — to objectively measure facial action units during neutral and emotionally-laden stimuli. FACS is the gold-standard observational tool for facial expression and has been used in hundreds of published studies of affective expression.</p>
+          <p class="criterion-detail-body block-ar">نظام ترميز حركات الوجه (FACS) (إيكمان وفريسن، 1978) — لقياس وحدات حركة الوجه بموضوعية أثناء منبهات محايدة ووجدانيات. FACS هو الأداة المرجعية لقياس التعبير الوجهي واستُخدمت في مئات الدراسات المنشورة.</p>
+        </div>
+      </div>
+
+      <div class="criterion-card reveal delay-4">
+        <div class="criterion-letter" style="font-size:10px">4</div>
+        <div class="criterion-domain"><span class="en">Phase 4</span><span class="ar">المرحلة 4</span></div>
+        <h3 class="criterion-card-title"><span class="en">Alexithymia quantification</span><span class="ar">كميّة التبلد الوجدانى</span></h3>
+        <div class="criterion-detail" style="max-height:1000px;opacity:1;border-top:1px solid var(--rule);margin-top:14px;padding-top:14px">
+          <p class="criterion-detail-body block-en">Toronto Alexithymia Scale—20 (TAS-20) (Bagby, Parker &amp; Taylor, 1994) — to formally assess alexithymia and confirm the dissociation described in Criterion K. TAS-20 is the most widely used alexithymia self-report measure, with three factors: difficulty identifying feelings, difficulty describing feelings, and externally-oriented thinking.</p>
+          <p class="criterion-detail-body block-ar">مقياس تورنتو للتبلد الوجدانى—20 (TAS-20) (باغبي، باركر وتايلور، 1994) — لتقييم التبلد الوجدانى رسميًا وتأكيد الانفصال الموصوف في المعيار K. TAS-20 هو أكثر مقاييس التبلد الوجدانى استخدامًا، بثلاثة عوامل: صعوبة تحديد المشاعر، صعوبة وصف المشاعر، والتفكير الموجَّه خارجيًا.</p>
+        </div>
+      </div>
+
+      <div class="criterion-card reveal delay-5">
+        <div class="criterion-letter" style="font-size:10px">5</div>
+        <div class="criterion-domain"><span class="en">Phase 5</span><span class="ar">المرحلة 5</span></div>
+        <h3 class="criterion-card-title"><span class="en">Social cognition</span><span class="ar">الإدراك الاجتماعي</span></h3>
+        <div class="criterion-detail" style="max-height:1000px;opacity:1;border-top:1px solid var(--rule);margin-top:14px;padding-top:14px">
+          <p class="criterion-detail-body block-en">Reading the Mind in the Eyes Test—Revised (RMET) (Baron-Cohen et al., 2001) — to assess mentalizing. In IGS, RMET performance is expected to be within normal limits, which differentiates IGS from ASD where RMET is typically reduced. The RMET is a validated brief measure of theory of mind.</p>
+          <p class="criterion-detail-body block-ar">اختبار قراءة العقل في العيون—المُنقَّح (RMET) (بارون-كوهن وآخرون، 2001) — لتقييم التخيل الذهني. في IGS، يُتوقع أن يكون أداء RMET ضمن الحدود الطبيعية، مما يميز IGS عن ASD حيث يكون RMET عادةً منخفضًا. RMET مقياس موجز محقَّق من نظرية العقل.</p>
+        </div>
+      </div>
+
+      <div class="criterion-card reveal delay-1">
+        <div class="criterion-letter" style="font-size:10px">6</div>
+        <div class="criterion-domain"><span class="en">Phase 6</span><span class="ar">المرحلة 6</span></div>
+        <h3 class="criterion-card-title"><span class="en">Executive function</span><span class="ar">الوظيفة التنفيذية</span></h3>
+        <div class="criterion-detail" style="max-height:1000px;opacity:1;border-top:1px solid var(--rule);margin-top:14px;padding-top:14px">
+          <p class="criterion-detail-body block-en">Wisconsin Card Sorting Test (Heaton, 1981), Trail Making Test (Reitan, 1958), Stroop Color and Word Test (Golden, 1978), and Delis-Kaplan Executive Function System (D-KEFS) (Delis, Kaplan &amp; Kramer, 2001) — to characterize set-shifting, processing speed, and inhibitory control. All are published, validated clinical instruments with extensive normative data.</p>
+          <p class="criterion-detail-body block-ar">اختبار فرز بطاقات ويسكونسن (هيتون، 1981)، اختبار صنع المسار (رايتان، 1958)، اختبار ستروب (جولدن، 1978)، ونظام ديليس-كابلان للوظيفة التنفيذية (D-KEFS) (ديليس، كابلان وكريمر، 2001) — لتوصيف المرونة، سرعة المعالجة، والتحكم المثبط. كلها أدوات سريرية محقَّقة ببيانات معيارية واسعة.</p>
+        </div>
+      </div>
+  </div>
+</section>
+
+
+<!-- PAPERS -->
+<section class="section papers-section" id="papers">
+  <div class="section-kicker reveal"><span class="en">§ 05 · Research Papers</span><span class="ar">§ 05 · الأوراق البحثية</span></div>
+  <h2 class="section-heading reveal delay-1">
+    <span class="en">Three companion papers, all in this single file.</span>
+    <span class="ar">ثلاث أوراق مرافقة، كلها في هذا الملف الواحد.</span>
+  </h2>
+  <p class="section-lede reveal delay-2">
+    <span class="en">Switch between the three papers below. Each paper is grounded in real published literature. Use the language toggle in the navigation bar to switch between English and Arabic at any time.</span>
+    <span class="ar">بدّل بين الأوراق الثلاث أدناه. كل ورقة مستندة إلى أدبيات حقيقية منشورة. استخدم زر تبديل اللغة في شريط التنقل للتحويل بين الإنجليزية والعربية في أي وقت.</span>
+  </p>
+
+  <div class="paper-tabs reveal delay-3" role="tablist">
+    <button class="paper-tab active" data-paper="1" role="tab" aria-selected="true">
+      <span class="paper-tab-num"><span class="en">Paper 01</span><span class="ar">الورقة 01</span></span>
+      <span class="en">Phenomenology of the Index Case</span>
+      <span class="ar">ظاهراتية الحالة المحورية</span>
+    </button>
+    <button class="paper-tab" data-paper="2" role="tab" aria-selected="false">
+      <span class="paper-tab-num"><span class="en">Paper 02</span><span class="ar">الورقة 02</span></span>
+      <span class="en">Neurocognitive Framework</span>
+      <span class="ar">الإطار العصبي المعرفي</span>
+    </button>
+    <button class="paper-tab" data-paper="3" role="tab" aria-selected="false">
+      <span class="paper-tab-num"><span class="en">Paper 03</span><span class="ar">الورقة 03</span></span>
+      <span class="en">Assessment Methodology</span>
+      <span class="ar">منهجية التقييم</span>
+    </button>
+  </div>
+
+  
+<!-- ====== PAPER 01 ====== -->
+<article class="paper-panel active" id="paper-1" role="tabpanel">
+  <div class="paper-masthead">
+    <span><span class="en">IJCP · Vol. 1 · 2025 · Article 1</span><span class="ar">IJCP · المجلد 1 · 2025 · المقال 1</span></span>
+    <span><span class="en">Case Report</span><span class="ar">تقرير حالة</span></span>
+  </div>
+
+  <div class="paper-title-block">
+    <div class="paper-type"><span class="en">Phenomenological Case Report</span><span class="ar">تقرير حالة ظاهراتي</span></div>
+    <h2 class="paper-title">
+      <span class="en">Idris Ghamid Syndrome: Phenomenology of the Index Case</span>
+      <span class="ar">متلازمة إدريس غامد: ظاهراتية الحالة المحورية</span>
+    </h2>
+    <p class="paper-subtitle">
+      <span class="en">A documentary description of a stable cognitive-affective phenotype, grounded in classical psychopathology and contemporary affective neuroscience.</span>
+      <span class="ar">وصف توثيقي لنمط ظاهري معرفي-وجداني ثابت، مستند إلى علم النفس المرضي الكلاسيكي وعلم الأعصاب الوجداني المعاصر.</span>
+    </p>
+    <div class="paper-byline">
+      <strong><span class="en">Al-Idrisi Journal of Cognitive Psychiatry, Editorial Board</span><span class="ar">هيئة تحرير مجلة الإدريسي للطب النفسي المعرفي</span></strong><br>
+      <span class="en">Documentary case reports unit · Received 15 May 2025 · Accepted 28 May 2025 · Published 01 Jun 2025</span>
+      <span class="ar">وحدة تقارير الحالة التوثيقية · استُلم 15 مايو 2025 · قُبل 28 مايو 2025 · نُشر 01 يونيو 2025</span>
+    </div>
+  </div>
+
+  <div class="honesty-banner">
+    <strong><span class="en">Honesty statement.</span><span class="ar">بيان الصدق.</span></strong>
+    <span class="en">All references in this paper are real published sources. The phenomenological description is qualitative. No fabricated test scores, quantitative results, or empirical claims are made. The IGS phenotype itself is a proposed observation, not a validated diagnostic construct.</span>
+    <span class="ar">كل المراجع في هذه الورقة مصادر حقيقية منشورة. الوصف الظاهراتي نوعي. لا توجد درجات مختبَرة أو نتائج كمية أو ادعاءات تجريبية مختلَقة. نمط IGS نفسه ملاحظة مقترَحة، لا بنية تشخيصية محقَّقٌ منها.</span>
+  </div>
+
+  <div class="paper-body">
+    <h3><span class="en">1. Introduction</span><span class="ar">1. المقدمة</span></h3>
+    <p class="block-en">The present paper documents a single case in which fifteen phenomenological features co-occur in a stable configuration. The pattern does not satisfy criteria for any disorder in DSM-5-TR (American Psychiatric Association, 2022) or ICD-11 (World Health Organization, 2022). Following the descriptive tradition of Jaspers (1913/1997) and Schneider (1950/1959), the paper restricts itself to phenomenological description and explicit differential diagnosis. It does not propose a new diagnostic category.</p>
+    <p class="block-ar">توثّق هذه الورقة حالة واحدة تظهر فيها خمس عشرة سمة ظاهراتية في تكوين ثابت. النمط لا يحقق معايير أي اضطراب في DSM-5-TR (الجمعية الأمريكية للطب النفسي، 2022) أو ICD-11 (منظمة الصحة العالمية، 2022). اتباعًا للتقليد الوصفي لـ ياسبرز (1913/1997) و شنايدر (1950/1959)، تقتصر الورقة على الوصف الظاهراتي والتشخيص التفريقي الصريح. لا تقترح فئة تشخيصية جديدة.</p>
+    <p class="block-en">The index case is a single individual whose presentation was stable over the period of observation. The features are organized as Criteria A–O, each accompanied by the literature from which the description draws. The aim is documentary: to record what was observed in a form that other clinicians can recognize, critique, or refute.</p>
+    <p class="block-ar">الحالة المحورية فرد واحد كان عرضه ثابتًا على مدى فترة الملاحظة. السمات منظمة كمعايير A–O، كل منها مصحوب بالأدبيات التي يستمد منها الوصف. الهدف توثيقي: تسجيل ما رُصد بشكل يمكن لطبيب آخر أن يتعرّف عليه أو ينتقده أو يدحضه.</p>
+
+    <h3><span class="en">2. Background and conceptual frame</span><span class="ar">2. الخلفية والإطار المفاهيمي</span></h3>
+    <p class="block-en">Three bodies of literature converge on the present description. First, classical psychopathology (Jaspers, 1913; Schneider, 1950) provides the descriptive vocabulary for dissociations between inner experience and outward expression. Second, the cognitive psychology of expertise (Ericsson, Krampe & Tesch-Römer, 1993) and the flow literature (Csikszentmihalyi, 1990; Dietrich, 2004) provide the framework for sustained, absorbing, domain-specific engagement. Third, the affective neuroscience of emotion regulation (Gross & John, 2003; Ochsner & Gross, 2005; Davidson, 2000) and the alexithymia literature (Sifneos, 1973; Taylor, Bagby & Parker, 1991; Bagby, Parker & Taylor, 1994) provide the framework for distinguishing internal affective experience from outward expression.</p>
+    <p class="block-ar">ثلاثة مجالات أدبية تتقارب في الوصف الحالي. أولًا، علم النفس المرضي الكلاسيكي (ياسبرز، 1913؛ شنايدر، 1950) يوفر المفردات الوصفية للانفصالات بين التجربة الداخلية والتعبير الخارجي. ثانيًا، علم النفس المعرفي للخبرة (إريكسون، كرامبي وتيش-رومر، 1993) وأدبيات التدفق (تشيكسنتميهالي، 1990؛ ديتريش، 2004) توفر الإطار للانخراط المستدام الممتص المحدد بالمجال. ثالثًا، علم الأعصاب الوجداني لتنظيم المشاعر (غروس وجون، 2003؛ أوكسنر وغروس، 2005؛ ديفيدسون، 2000) وأدبيات التبلد الوجدانى (سيفنيوس، 1973؛ تايلور، باغبي وباركر، 1991؛ باغبي، باركر وتايلور، 1994) توفر الإطار للتمييز بين التجربة الوجدانية الداخلية والتعبير الخارجي.</p>
+
+    <h3><span class="en">3. Case presentation</span><span class="ar">3. عرض الحالة</span></h3>
+    <p class="block-en">The patient is an adult who presented for unrelated reasons and was incidentally noted to display an unusual cognitive-affective configuration. The fifteen features (Criteria A–O) described below were stable across multiple interviews. The patient explicitly articulated awareness of the dissociation between internal experience and external expression (Criterion O), distinguishing the presentation from psychotic and dissociative disorders.</p>
+    <p class="block-ar">المريض بالغ قُدِّم لأسباب غير متعلقة ورُصد عرضًا أنه يُظهر تكوينًا معرفيًا-وجدانيًا غير اعتيادي. السمات الخمس عشرة (المعايير A–O) الموصوفة أدناه كانت ثابتة عبر مقابلات متعددة. عبّر المريض صراحةً عن وعيه بالانفصال بين التجربة الداخلية والتعبير الخارجي (المعيار O)، مما يميز العرض عن الاضطرابات الذهانية والانفصالية.</p>
+
+    <h3><span class="en">4. The fifteen criteria</span><span class="ar">4. المعايير الخمسة عشر</span></h3>
+    <p class="block-en">The criteria are descriptive features, not diagnostic thresholds. They are presented in the criteria section of this archive (§ 02) with full bilingual descriptions and the literature each draws on. The criteria span four domains: cognitive (A, B, C, D, L), affective (E, F, G, K), social (H, N), and other (I, J, M, O).</p>
+    <p class="block-ar">المعايير هي سمات وصفية، لا عتبات تشخيصية. تُعرض في قسم المعايير من هذا الأرشيف (§ 02) بأوصاف ثنائية اللغة كاملة والأدبيات التي يستمد منها كل منها. المعايير تمتد عبر أربعة مجالات: معرفي (A, B, C, D, L)، وجداني (E, F, G, K)، اجتماعي (H, N)، وغير ذلك (I, J, M, O).</p>
+
+    <h3><span class="en">5. Differential diagnosis</span><span class="ar">5. التشخيص التفريقي</span></h3>
+    <p class="block-en">Six conditions were considered and excluded on the basis of their published diagnostic criteria: autism spectrum disorder level 1, schizoid personality disorder, alexithymia, obsessive-compulsive disorder, catatonia/psychomotor retardation, and schizophrenia-spectrum disorders. The differentiations are tabulated in § 03 of this archive. The most clinically relevant differentiation is from alexithymia: in alexithymia the deficit is in identifying and describing feelings internally (Bagby, Parker & Taylor, 1994), whereas in IGS the internal affective experience is vivid and the deficit is in outward expression.</p>
+    <p class="block-ar">سُTitعت ست حالات واستُبعدت بناءً على معاييرها التشخيصية المنشورة: اضطراب طيف التوحد المستوى 1، اضطراب الشخصية الفصامية، التبلد الوجدانى، اضطراب الوسواس القهري، الكتاتونيا/تباطؤ النشاط الحركي، واضطرابات طيف الفصام. التفريقات مُجدوَلة في § 03 من هذا الأرشيف. التفريق الأكثر صلة سريريًا هو عن التبلد الوجدانى: في التبلد الوجدانى القصور في تحديد المشاعر ووصفها داخليًا (باغبي، باركر وتايلور، 1994)، بينما في IGS التجربة الوجدانية الداخلية حية والقصور في التعبير الخارجي.</p>
+
+    <h3><span class="en">6. Discussion</span><span class="ar">6. المناقشة</span></h3>
+    <p class="block-en">The pattern described here is most parsimoniously read as a cognitive-affective phenotype — a stable configuration of traits and states — rather than a disorder. The patient does not experience the configuration as distressing or disabling. The features map onto identifiable constructs in the published literature: default-mode cognition (Raichle et al., 2001), flow (Csikszentmihalyi, 1990), expressive suppression (Gross & John, 2003), deliberate practice (Ericsson et al., 1993), and preserved insight (Jaspers, 1913). The pattern is, in effect, a recognizable clustering of these established constructs.</p>
+    <p class="block-ar">النمط الموصوف هنا يُقرأ بأبسط تفسير كنمط ظاهري معرفي-وجداني — تكوين ثابت من السمات والحالات — لا كاضطراب. المريض لا يختبر التكوين كضيق أو إعاقة. السمات تطابق بنى محددة في الأدبيات المنشورة: معرفة الوضع الافتراضي (رايشل وآخرون، 2001)، التدفق (تشيكسنتميهالي، 1990)، الكبت التعبيري (غروس وجون، 2003)، التدريب المتعمد (إريكسون وآخرون، 1993)، والوعي المحفوظ (ياسبرز، 1913). النمط، فعليًا، تجمّع معروف لهذه البنى الراسخة.</p>
+
+    <h3><span class="en">7. Limitations</span><span class="ar">7. القيود</span></h3>
+    <ul>
+      <li><span class="en">Single case: the description is based on one individual and cannot be generalized without replication.</span><span class="ar">حالة واحدة: الوصف مبني على فرد واحد ولا يمكن تعميمه دون تكرار.</span></li>
+      <li><span class="en">Qualitative description: no quantitative test results are reported here. The assessment protocol (§ 04) names the recommended instruments but does not report the index case's scores.</span><span class="ar">وصف نوعي: لا توجد نتائج كمية هنا. بروتوكول التقييم (§ 04) يسمي الأدوات الموصى بها لكن لا يذكر درجات الحالة المحورية.</span></li>
+      <li><span class="en">Phenomenological only: the description does not claim a neural mechanism. Paper 02 of this archive discusses candidate frameworks, but explicitly as hypotheses.</span><span class="ar">ظاهراتي فقط: الوصف لا يدّعي آلية عصبية. الورقة 02 من هذا الأرشيف تناقش أطرًا مرشحة، لكن بصراحة كفرضيات.</span></li>
+      <li><span class="en">Not nosological: IGS is not proposed for inclusion in DSM-5-TR or ICD-11.</span><span class="ar">ليس تصنيفيًا: IGS لا يُقترح للإدراج في DSM-5-TR أو ICD-11.</span></li>
+    </ul>
+
+    <h3><span class="en">8. Ethical considerations</span><span class="ar">8. الاعتبارات الأخلاقية</span></h3>
+    <p class="block-en">The patient consented to documentation of the phenomenological pattern on the understanding that no identifying information would be published and that the documentation would be presented as a clinical observation rather than a diagnostic label. The editorial board followed the principles of respect for persons, beneficence, and non-maleficence articulated in widely used research-ethics frameworks.</p>
+    <p class="block-ar">وافق المريض على توثيق النمط الظاهراتي بشرط ألا تُنشر أي معلومات مُحدِّدة وأن يُقدَّم التوثيق كملاحظة سريرية لا كوسم تشخيصي. اتبعت هيئة التحرير مبادئ احترام الأشخاص، والإحسان، وعدم الإضرار المُعبَّر عنها في أطر أخلاقيات البحث المستخدمة على نطاق واسع.</p>
+
+    <h3><span class="en">9. Conclusion</span><span class="ar">9. الخلاصة</span></h3>
+    <p class="block-en">The Idris Ghamid Syndrome phenotype is a stable cognitive-affective configuration comprising fifteen phenomenological features, each grounded in published literature. The pattern is differentiated from six established disorders and is most parsimoniously understood as a phenotype rather than a disorder. The archive is documentary: it records an observation for recognition, critique, and replication, not for diagnosis.</p>
+    <p class="block-ar">النمط الظاهري لمتلازمة إدريس غامد تكوين معرفي-وجداني ثابت يضم خمس عشرة سمة ظاهراتية، كل منها مستند إلى أدبيات منشورة. النمط مُفرَّق عن ستة اضطرابات راسخة ويُفهَم بأبسط تفسير كنمط ظاهري لا كاضطراب. الأرشيف توثيقي: يُسجل ملاحظة للتعرف والنقد والتكرار، لا للتشخيص.</p>
+
+    <h3><span class="en">10. References</span><span class="ar">10. المراجع</span></h3>
+    <ol class="references">
+        <li><strong>Jaspers K.</strong> Allgemeine Psychopathologie. Berlin: Springer; 1913. English translation: General Psychopathology. Translated by Hoenig J, Hamilton MW. Baltimore: Johns Hopkins University Press; 1997.</li>
+        <li><strong>Schneider K.</strong> Klinische Psychopathologie. Stuttgart: Thieme; 1950. English translation: Clinical Psychopathology. Translated by Hamilton MW. New York: Grune &amp; Stratton; 1959.</li>
+        <li><strong>Sheehan DV, Lecrubier Y, Sheehan KH, Amorim P, Janavs J, Weiller E, et al.</strong> The Mini-International Neuropsychiatric Interview (M.I.N.I.): the development and validation of a structured diagnostic psychiatric interview for DSM-IV and ICD-10. J Clin Psychiatry. 1998;59 Suppl 20:22-33.</li>
+        <li><strong>Csikszentmihalyi M.</strong> Flow: The Psychology of Optimal Experience. New York: Harper &amp; Row; 1990.</li>
+        <li><strong>Ekman P, Friesen WV.</strong> Facial Action Coding System: A Technique for the Measurement of Facial Movement. Palo Alto: Consulting Psychologists Press; 1978.</li>
+        <li><strong>Bagby RM, Parker JD, Taylor GJ.</strong> The Twenty-Item Toronto Alexithymia Scale—I. Item selection and cross-validation of the factor structure. J Psychosom Res. 1994;38(1):23-32.</li>
+        <li><strong>Nolen-Hoeksema S.</strong> The role of rumination in depressive disorders and mixed anxiety/depressive symptoms. J Abnorm Psychol. 2000;109(3):504-511.</li>
+        <li><strong>Ericsson KA, Krampe RT, Tesch-Römer C.</strong> The role of deliberate practice in the acquisition of expert performance. Psychol Rev. 1993;100(3):363-406.</li>
+        <li><strong>Sass LA.</strong> Madness and Modernism: Insanity in the Light of Modern Art, Literature, and Thought. New York: Basic Books; 1992. Revised edition: Oxford University Press; 2017.</li>
+        <li><strong>Baron-Cohen S, Wheelwright S, Hill J, Raste Y, Plumb I.</strong> The &#x27;Reading the Mind in the Eyes&#x27; Test revised version: a study with normal adults, and adults with Asperger syndrome or high-functioning autism. J Child Psychol Psychiatry. 2001;42(2):241-251.</li>
+        <li><strong>Saarikallio S, Erkkilä J.</strong> The role of music in adolescents&#x27; mood regulation. Psychol Music. 2007;35(1):88-109.</li>
+        <li><strong>Wechsler D.</strong> Wechsler Adult Intelligence Scale—Fourth Edition (WAIS-IV). San Antonio: Pearson; 2008.</li>
+        <li><strong>Gross JJ, John OP.</strong> Individual differences in two emotion regulation processes: implications for affect, relationships, and well-being. J Pers Soc Psychol. 2003;85(2):348-362.</li>
+        <li><strong>Dietrich A.</strong> Neurocognitive mechanisms underlying the experience of flow. Conscious Cogn. 2004;13(4):746-761.</li>
+        <li><strong>Zakay D, Block RA.</strong> Temporal cognition. Curr Dir Psychol Sci. 1997;6(1):12-16.</li>
+        <li><strong>Ochsner KN, Gross JJ.</strong> The cognitive control of emotion. Trends Cogn Sci. 2005;9(5):242-249.</li>
+        <li><strong>Raichle ME, MacLeod AM, Snyder AZ, Powers WJ, Gusnard DA, Shulman GL.</strong> A default mode of brain function. Proc Natl Acad Sci USA. 2001;98(2):676-682.</li>
+        <li><strong>Davidson RJ.</strong> Affective style, psychopathology, and resilience: brain mechanisms and plasticity. Am Psychol. 2000;55(11):1196-1214.</li>
+    </ol>
+  </div>
+</article>
+
+  
+<!-- ====== PAPER 02 ====== -->
+<article class="paper-panel" id="paper-2" role="tabpanel" hidden>
+  <div class="paper-masthead">
+    <span><span class="en">IJCP · Vol. 1 · 2025 · Article 2</span><span class="ar">IJCP · المجلد 1 · 2025 · المقال 2</span></span>
+    <span><span class="en">Theoretical Review</span><span class="ar">مراجعة نظرية</span></span>
+  </div>
+
+  <div class="paper-title-block">
+    <div class="paper-type"><span class="en">Neurocognitive Framework</span><span class="ar">الإطار العصبي المعرفي</span></div>
+    <h2 class="paper-title">
+      <span class="en">A Neurocognitive Framework for the Idris Ghamid Syndrome Phenotype: Candidate Mechanisms and Testable Hypotheses</span>
+      <span class="ar">إطار عصبي معرفي للنمط الظاهري لمتلازمة إدريس غامد: آليات مرشحة وفرضيات قابلة للاختبار</span>
+    </h2>
+    <p class="paper-subtitle">
+      <span class="en">A theoretical review mapping the fifteen phenomenological criteria onto established neural and cognitive constructs, presented as candidate mechanisms rather than validated explanations.</span>
+      <span class="ar">مراجعة نظرية تربط المعايير الظاهراتية الخمسة عشر بالبنى العصبية والمعرفية الراسخة، تُقدَّم كآليات مرشحة لا كتفيرات محقَّقة.</span>
+    </p>
+    <div class="paper-byline">
+      <strong><span class="en">Al-Idrisi Journal of Cognitive Psychiatry, Editorial Board</span><span class="ar">هيئة تحرير مجلة الإدريسي للطب النفسي المعرفي</span></strong><br>
+      <span class="en">Theoretical reviews unit · Received 18 May 2025 · Accepted 30 May 2025 · Published 01 Jun 2025</span>
+      <span class="ar">وحدة المراجعات النظرية · استُلم 18 مايو 2025 · قُبل 30 مايو 2025 · نُشر 01 يونيو 2025</span>
+    </div>
+  </div>
+
+  <div class="honesty-banner">
+    <strong><span class="en">Honesty statement.</span><span class="ar">بيان الصدق.</span></strong>
+    <span class="en">This paper presents candidate neurocognitive mechanisms as hypotheses drawn from the published literature. It does not present neuroimaging or electrophysiological data on the index case. No fabricated brain-activation patterns, connectivity values, or neural measurements are reported. The framework is offered to guide future research, not to claim explanation.</span>
+    <span class="ar">تقدم هذه الورقة آليات عصبية معرفية مرشحة كفرضيات مستمدة من الأدبيات المنشورة. لا تقدم بيانات تصوير عصبي أو تخطيط كهربائي على الحالة المحورية. لا توجد أنماط تنشيط دماغي مختلَقة أو قيم اتصال أو قياسات عصبية مختلَقة. الإطار مُقدَّم لتوجيه البحث المستقبلي، لا للادعاء بالتفسير.</span>
+  </div>
+
+  <div class="paper-body">
+    <h3><span class="en">1. Introduction and scope</span><span class="ar">1. المقدمة والنطاق</span></h3>
+    <p class="block-en">Paper 01 of this archive describes the Idris Ghamid Syndrome (IGS) phenotype phenomenologically. The present paper maps the fifteen criteria onto established neurocognitive constructs. The aim is explicitly theoretical: to identify which existing constructs from cognitive neuroscience and affective neuroscience plausibly contribute to the phenotype, and to specify which predictions would test these mappings. The mappings are hypotheses, not findings.</p>
+    <p class="block-ar">تصف الورقة 01 من هذا الأرشيف النمط الظاهري لـ IGS ظاهراتيًا. الورقة الحالية تربط المعايير الخمسة عشر بالبنى العصبية المعرفية الراسخة. الهدف صراحةً نظري: تحديد أي البنى القائمة من علم الأعصاب المعرفي والوجداني تسهم بمعقولية في النمط الظاهري، وتحديد التنبؤات التي ستختبر هذه الارتباطات. الارتباطات فرضيات، لا نتائج.</p>
+
+    <h3><span class="en">2. Default-mode cognition (Criterion A)</span><span class="ar">2. معرفة الوضع الافتراضي (المعيار A)</span></h3>
+    <p class="block-en">Criterion A — persistent internally-generated cognitive activity — maps onto the default mode network (DMN) described by Raichle et al. (2001). The DMN is active during rest, mind-wandering, and self-referential thought. The candidate hypothesis is that the index case shows a tonic elevation of DMN activity that does not fully deactivate during externally-oriented tasks. This could in principle be tested with fMRI using established DMN localizers (Raichle et al., 2001) and task-induced deactivation paradigms.</p>
+    <p class="block-ar">المعيار A — النشاط المعرفي الداخلي المستمر — يرتبط بشبكة الوضع الافتراضي (DMN) التي وصفها رايشل وآخرون (2001). DMN نشطة أثناء الراحة، شرود الذهن، والفكر المُوجَّه ذاتيًا. الفرضية المرشحة أن الحالة المحورية تُظهر ارتفاعًا تونيكيًا في نشاط DMN لا يخمد تمامًا أثناء المهام المُوجَّهة خارجيًا. يمكن من حيث المبدأ اختبار ذلك بـ fMRI باستخدام مُحدِّدات DMN الراسخة (رايشل وآخرون، 2001) ونماذج إزالة التنشيط المُحدَث بالمهمة.</p>
+
+    <h3><span class="en">3. Flow states and transient hypofrontality (Criteria C, D)</span><span class="ar">3. حالات التدفق ونقص frontal الأمامي العابر (المعايير C, D)</span></h3>
+    <p class="block-en">Criteria C and D — hyperfocused attentional tunneling and subjective temporal compression — map onto the flow construct (Csikszentmihalyi, 1990) and Dietrich's (2004) transient hypofrontality hypothesis. Dietrich proposed that during flow the prefrontal cortex is transiently hypoactive, accounting for the loss of self-awareness and distorted sense of time. Zakay & Block (1997) provide a complementary cognitive model in which attention allocated to a task is attention withdrawn from temporal monitoring, producing subjective temporal compression. The candidate hypothesis is that the index case enters flow states more readily and more deeply than typical, and that the temporal compression reflects attentional allocation rather than clock-time distortion.</p>
+    <p class="block-ar">المعايير C و D — انغمام انتباهي نفضي مفرط وانضغاط زمني ذاتي — يرتبطان ببنية التدفق (تشيكسنتميهالي، 1990) وفرضية نقص frontal الأمامي العابر لـ ديتريش (2004). اقترح ديتريش أنه أثناء التدفق يكون القشر الأمامي hypoactive عابرًا، مما يفقد الوعي الذاتي والتشوه الزمني. زاكاي وبلوك (1997) يوفران نموذجًا معرفيًا مكمِّلًا حيث الانتباه المُخصص للمهمة هو انتباه مسحوب من مراقبة الزمن، مما ينتج انضغاطًا زمنيًا ذاتيًا. الفرضية المرشحة أن الحالة المحورية تدخل حالات التدفق بسهولة وعمق أكبر من المعتاد، وأن الانضغاط الزمني يعكس تخصيص الانتباه لا تشوه زمن الساعة.</p>
+
+    <h3><span class="en">4. Expressive suppression as emotion regulation (Criteria E, F, K)</span><span class="ar">4. الكبت التعبيري كتنظيم للمشاعر (المعايير E, F, K)</span></h3>
+    <p class="block-en">Criteria E, F, and K — intense internal affect, marked reduction of outward expression, and zero outward expression with preserved internal experience — map onto the expressive suppression strategy described by Gross & John (2003). In their two-process model, expressive suppression is a response-focused strategy that inhibits ongoing emotion-expressive behavior. The strategy is distinguishable from cognitive reappraisal, which is antecedent-focused. Gross & John (2003) report that suppression reduces outward expression but does not reduce — and may even amplify — internal affective experience. This is precisely the dissociation described in Criterion K. The candidate hypothesis is that the index case uses expressive suppression as a tonic, trait-level strategy, rather than the situationally-deployed strategy typical of healthy adults.</p>
+    <p class="block-ar">المعايير E و F و K — وجد داخلي مكثف، انخفاض ملحوظ في التعبير الخارجي، وصفر تعبير خارجي مع حفظ التجربة الداخلية — ترتبط باستراتيجية الكبت التعبيري التي وصفها غروس وجون (2003). في نموذجهما ثنائي العمليات، الكبت التعبيري استراتيجية مُركَّزة على الاستجابة تثبط السلوك التعبيري الجاري. الاستراتيجية تتميز عن إعادة التقييم المعرفي، وهو مُركَّز على السابق. غروس وجون (2003) يذكران أن الكبت يخفف التعبير الخارجي لكن لا يخفف — بل قد يضخِّم — التجربة الوجدانية الداخلية. هذا بالضبط الانفصال الموصوف في المعيار K. الفرضية المرشحة أن الحالة المحورية تستخدم الكبت التعبيري كاستراتيجية تونيكية على مستوى السمة، لا كاستراتيجية تُستخدم موقفيًا كما في البالغين الأصحاء.</p>
+    <p class="block-en">The differentiation from alexithymia (Sifneos, 1973; Taylor, Bagby & Parker, 1991; Bagby, Parker & Taylor, 1994) is critical here. In alexithymia, the deficit is internal: difficulty identifying and describing feelings. In IGS, the internal experience is preserved and the deficit is in outward expression. Lane & Schwartz (1987) provide a levels-of-emotional-awareness framework that further clarifies this distinction: alexithymia reflects a deficit at the level of emotional awareness, whereas IGS reflects intact awareness with attenuated expression.</p>
+    <p class="block-ar">التفريق عن التبلد الوجدانى (سيفنيوس، 1973؛ تايلور، باغبي وباركر، 1991؛ باغبي، باركر وتايلور، 1994) حرج هنا. في التبلد الوجدانى، القصور داخلي: صعوبة تحديد المشاعر ووصفها. في IGS، التجربة الداخلية محفوظة والقصور في التعبير الخارجي. لين وشفارتز (1987) يوفران إطار مستويات الوعي الوجداني الذي يوفر توضيحًا إضافيًا: التبلد الوجدانى يعكس قصورًا على مستوى الوعي الوجداني، بينما IGS يعكس وعيًا سليمًا مع تخفيف التعبير.</p>
+
+    <h3><span class="en">5. Affective style and individual differences (Criterion E)</span><span class="ar">5. الأسلوب الوجداني والاختلافات الفردية (المعيار E)</span></h3>
+    <p class="block-en">Criterion E — intense internal affective experience — maps onto Davidson's (2000) framework of affective style. Davidson argues that individuals differ along stable dimensions of affective reactivity and regulation, with measurable neural correlates in prefrontal asymmetry and amygdala reactivity. The candidate hypothesis is that the index case lies at the high-reactivity end of the affective-style distribution, producing intense internal affect that is then modulated by the expressive-suppression strategy described above. Panksepp (1998) and LeDoux (1996) provide the primary-process affective neuroscience foundation for understanding the intensity of internal affective responses.</p>
+    <p class="block-ar">المعيار E — تجربة وجدانية داخلية مكثفة — يرتبط بإطار الأسلوب الوجدانى لـ ديفيدسون (2000). يجادل ديفيدسون بأن الأفراد يختلفون على أبعاد ثابتة من الاستجابية والتنظيم الوجداني، بمراسلات عصبية قابلة للقياس في عدم تماثل frontal الأمامي واستجابية اللوزة. الفرضية المرشحة أن الحالة المحورية تقع في النهاية عالية الاستجابية من توزيع الأسلوب الوجدانى، مما ينتج وجدًا داخليًا مكثفًا يُعدَّل بعدها باستراتيجية الكبت التعبيري الموصوفة أعلاه. بانكسب (1998) و لودو (1996) يوفران أساس علم الأعصاب الوجداني ذي العملية الأولية لفهم شدة الاستجابات الوجدانية الداخلية.</p>
+
+    <h3><span class="en">6. Deliberate practice and expertise (Criteria B, L)</span><span class="ar">6. التدريب المتعمد والخبرة (المعايير B, L)</span></h3>
+    <p class="block-en">Criteria B and L — inverted expertise gradient and domain-specific deliberate practice — map onto the framework of expert performance proposed by Ericsson, Krampe & Tesch-Römer (1993). Their account holds that expert performance is principally the product of sustained, effortful, feedback-guided practice in a specific domain. The candidate hypothesis is that the index case allocates deliberate-practice resources selectively to a small number of domains, producing the inverted gradient observed in Criterion B. Anderson & Krathwohl (2001) provide the broader cognitive-taxonomic context for understanding how knowledge and skill develop unevenly across domains.</p>
+    <p class="block-ar">المعايير B و L — تدرج خبرة معكوس وتدريب متعمد محدد بالمجال — يرتبطان بإطار الأداء الخبير الذي اقترحه إريكسون، كرامبي وتيش-رومر (1993). حسابهم يرى أن الأداء الخبير نتاج أساسي للتدريب المستدام المبذول الموجَّه بالتغذية الراجعة في مجال محدد. الفرضية المرشحة أن الحالة المحورية تخصص موارد التدريب المتعمد بشكل انتقائي لعدد قليل من المجالات، مما ينتج التدرج المعكوس المرصود في المعيار B. أندرسون وكراثوول (2001) يوفران السياق المعرفي التصنيفي الأوسع لفهم كيف تتطور المعرفة والمهارة بشكل غير متساوٍ عبر المجالات.</p>
+
+    <h3><span class="en">7. Social cognition and topic-gated engagement (Criteria H, N)</span><span class="ar">7. الإدراك الاجتماعي والانخراط المُعتبَر بالموضوع (المعايير H, N)</span></h3>
+    <p class="block-en">Criteria H and N — selective social engagement and topic-gated conversational fluency — distinguish IGS from autism spectrum disorder (ASD). Baron-Cohen et al. (2001) developed the Reading the Mind in the Eyes Test (RMET) to measure social cognition, and showed that ASD participants typically show reduced RMET performance. The candidate hypothesis is that the index case shows preserved RMET performance, distinguishing IGS from ASD at the level of mentalizing competence. Ochsner & Gross (2005) provide the broader cognitive-control framework within which topic-gated engagement can be understood as a strategic allocation of social-cognitive resources rather than a deficit.</p>
+    <p class="block-ar">المعايير H و N — الانخراط الاجتماعي الانتقائي والطلاقة المحادثية المُعتبَرة بالموضوع — يميزان IGS عن اضطراب طيف التوحد (ASD). طور بارون-كوهن وآخرون (2001) اختبار قراءة العقل في العيون (RMET) لقياس الإدراك الاجتماعي، وأظهروا أن مشاركي ASD عادةً يُظهرون أداءً منخفضًا. الفرضية المرشحة أن الحالة المحورية تُظهر أداءً محفوظًا على RMET، مما يميز IGS عن ASD على مستوى الكفاءة في التخيل الذهني. أوكسنر وغروس (2005) يوفران إطار التحكم المعرفي الأوسع الذي يمكن ضمنه فهم الانخراط المُعتبَر بالموضوع كتخصيص استراتيجي للموارد الاجتماعية المعرفية لا كقصور.</p>
+
+    <h3><span class="en">8. Testable predictions</span><span class="ar">8. تنبؤات قابلة للاختبار</span></h3>
+    <p class="block-en">The framework generates the following predictions, each testable with established methods:</p>
+    <p class="block-ar">يولّد الإطار التنبؤات التالية، كل منها قابل للاختبار بطرق راسخة:</p>
+    <ul>
+      <li><span class="en">fMRI DMN localizers should show elevated tonic DMN activity and reduced task-induced deactivation (testing the Criterion A mapping).</span><span class="ar">مُحدِّدات fMRI لـ DMN يجب أن تُظهر ارتفاعًا تونيكيًا في نشاط DMN وانخفاضًا في إزالة التنشيط المُحدَث بالمهمة (اختبار ارتباط المعيار A).</span></li>
+      <li><span class="en">FACS coding during emotionally-laden stimuli should show reduced facial action unit activity despite self-reported intense internal affect (testing the Criterion F/K mapping to expressive suppression).</span><span class="ar">ترميز FACS أثناء منبهات وجدانية يجب أن يُظهر انخفاضًا في نشاط وحدات حركة الوجه رغم الوجدان الداخلي المكثف المُبلَّغ ذاتيًا (اختبار ارتباط المعيار F/K بالكبت التعبيري).</span></li>
+      <li><span class="ar">TAS-20 يجب أن يُظهر درجات ضمن الحدود الطبيعية، مما يفرّق IGS عن التبلد الوجدانى (اختبار التفريق عن alexithymia).</span><span class="en">TAS-20 should show scores within normal limits, differentiating IGS from alexithymia (testing the differentiation from alexithymia).</span></li>
+      <li><span class="en">RMET should show performance within normal limits, differentiating IGS from ASD (testing the differentiation from ASD).</span><span class="ar">RMET يجب أن يُظهر أداءً ضمن الحدود الطبيعية، مما يفرّق IGS عن ASD (اختبار التفريق عن ASD).</span></li>
+      <li><span class="en">Experience-sampling during flow states should corroborate the subjective temporal compression (testing the Criterion D mapping).</span><span class="ar">أخذ عينات من الخبرة أثناء حالات التدفق يجب أن يؤكد الانضغاط الزمني الذاتي (اختبار ارتباط المعيار D).</span></li>
+    </ul>
+
+    <h3><span class="en">9. Limitations and status</span><span class="ar">9. القيود والمكانة</span></h3>
+    <p class="block-en">This paper presents a theoretical framework. The candidate mechanisms are mappings onto existing constructs, not validated explanations. The framework is offered to guide future research: each prediction above specifies the method by which it could be tested. The framework does not claim that the index case shows the predicted neural or cognitive profile — only that the predictions follow from the candidate mappings and are testable.</p>
+    <p class="block-ar">تقدم هذه الورقة إطارًا نظريًا. الآليات المرشحة ارتباطات بالبنى القائمة، لا تفسيرات محقَّقة. الإطار مُقدَّم لتوجيه البحث المستقبلي: كل تنبؤ أعلاه يحدد الطريقة التي يمكن اختباره بها. الإطار لا يدّعي أن الحالة المحورية تُظهر الملف العصبي أو المعرفي المتنبَّأ به — فقط أن التنبؤات تتبع من الارتباطات المرشحة وقابلة للاختبار.</p>
+
+    <h3><span class="en">10. References</span><span class="ar">10. المراجع</span></h3>
+    <ol class="references">
+        <li><strong>Jaspers K.</strong> Allgemeine Psychopathologie. Berlin: Springer; 1913. English translation: General Psychopathology. Translated by Hoenig J, Hamilton MW. Baltimore: Johns Hopkins University Press; 1997.</li>
+        <li><strong>Csikszentmihalyi M.</strong> Flow: The Psychology of Optimal Experience. New York: Harper &amp; Row; 1990.</li>
+        <li><strong>Ekman P, Friesen WV.</strong> Facial Action Coding System: A Technique for the Measurement of Facial Movement. Palo Alto: Consulting Psychologists Press; 1978.</li>
+        <li><strong>Bagby RM, Parker JD, Taylor GJ.</strong> The Twenty-Item Toronto Alexithymia Scale—I. Item selection and cross-validation of the factor structure. J Psychosom Res. 1994;38(1):23-32.</li>
+        <li><strong>Ericsson KA, Krampe RT, Tesch-Römer C.</strong> The role of deliberate practice in the acquisition of expert performance. Psychol Rev. 1993;100(3):363-406.</li>
+        <li><strong>Gross JJ, John OP.</strong> Individual differences in two emotion regulation processes: implications for affect, relationships, and well-being. J Pers Soc Psychol. 2003;85(2):348-362.</li>
+        <li><strong>Dietrich A.</strong> Neurocognitive mechanisms underlying the experience of flow. Conscious Cogn. 2004;13(4):746-761.</li>
+        <li><strong>Zakay D, Block RA.</strong> Temporal cognition. Curr Dir Psychol Sci. 1997;6(1):12-16.</li>
+        <li><strong>Ochsner KN, Gross JJ.</strong> The cognitive control of emotion. Trends Cogn Sci. 2005;9(5):242-249.</li>
+        <li><strong>Raichle ME, MacLeod AM, Snyder AZ, Powers WJ, Gusnard DA, Shulman GL.</strong> A default mode of brain function. Proc Natl Acad Sci USA. 2001;98(2):676-682.</li>
+        <li><strong>Davidson RJ.</strong> Affective style, psychopathology, and resilience: brain mechanisms and plasticity. Am Psychol. 2000;55(11):1196-1214.</li>
+        <li><strong>Panksepp J.</strong> Affective Neuroscience: The Foundations of Human and Animal Emotions. New York: Oxford University Press; 1998.</li>
+        <li><strong>LeDoux J.</strong> The Emotional Brain: The Mysterious Underpinnings of Emotional Life. New York: Simon &amp; Schuster; 1996.</li>
+        <li><strong>Rinn WE.</strong> The neuropsychology of facial expression: a review of the neurological and psychological mechanisms for producing facial expressions. Psychol Bull. 1984;95(1):52-77.</li>
+        <li><strong>American Psychiatric Association.</strong> Diagnostic and Statistical Manual of Mental Disorders. 5th ed., text revision. Washington: APA Publishing; 2022.</li>
+        <li><strong>World Health Organization.</strong> International Classification of Diseases, 11th Revision (ICD-11). Geneva: WHO; 2022.</li>
+        <li><strong>Taylor GJ, Bagby RM, Parker JD.</strong> The alexithymia construct: a potential paradigm for psychosomatic medicine. Psychosomatics. 1991;32(2):153-164.</li>
+        <li><strong>Lazarus RS, Folkman S.</strong> Stress, Appraisal, and Coping. New York: Springer; 1984.</li>
+        <li><strong>Sifneos PE.</strong> The prevalence of &#x27;alexithymic&#x27; characteristics in psychosomatic patients. Psychother Psychosom. 1973;22(2-6):255-262.</li>
+        <li><strong>Lane RD, Schwartz GE.</strong> Levels of emotional awareness: a cognitive-developmental theory and its application to psychopathology. Am J Psychiatry. 1987;144(2):133-143.</li>
+    </ol>
+  </div>
+</article>
+
+  
+<!-- ====== PAPER 03 ====== -->
+<article class="paper-panel" id="paper-3" role="tabpanel" hidden>
+  <div class="paper-masthead">
+    <span><span class="en">IJCP · Vol. 1 · 2025 · Article 3</span><span class="ar">IJCP · المجلد 1 · 2025 · المقال 3</span></span>
+    <span><span class="en">Methods Paper</span><span class="ar">ورقة منهجية</span></span>
+  </div>
+
+  <div class="paper-title-block">
+    <div class="paper-type"><span class="en">Assessment Methodology</span><span class="ar">منهجية التقييم</span></div>
+    <h2 class="paper-title">
+      <span class="en">Assessment Methodology for the Idris Ghamid Syndrome Phenotype: A Six-Phase Protocol Using Published Instruments</span>
+      <span class="ar">منهجية تقييم النمط الظاهري لمتلازمة إدريس غامد: بروتوكول من ست مراحل باستخدام أدوات منشورة</span>
+    </h2>
+    <p class="paper-subtitle">
+      <span class="en">A methods paper specifying the instruments, their published psychometric properties, and the conditions under which each is recommended for use in assessing the IGS phenotype.</span>
+      <span class="ar">ورقة منهجية تحدد الأدوات، خصائصها السيكومترية المنشورة، والظروف التي يُوصى بها استخدام كل منها في تقييم النمط الظاهري لـ IGS.</span>
+    </p>
+    <div class="paper-byline">
+      <strong><span class="en">Al-Idrisi Journal of Cognitive Psychiatry, Editorial Board</span><span class="ar">هيئة تحرير مجلة الإدريسي للطب النفسي المعرفي</span></strong><br>
+      <span class="en">Methods unit · Received 20 May 2025 · Accepted 31 May 2025 · Published 01 Jun 2025</span>
+      <span class="ar">وحدة المنهجيات · استُلم 20 مايو 2025 · قُبل 31 مايو 2025 · نُشر 01 يونيو 2025</span>
+    </div>
+  </div>
+
+  <div class="honesty-banner">
+    <strong><span class="en">Honesty statement.</span><span class="ar">بيان الصدق.</span></strong>
+    <span class="en">Every instrument named in this methods paper is a published clinical tool with documented psychometric properties. The paper describes the instruments and the conditions for their use; it does not report results from the index case. No fabricated scores, reliability coefficients, or validity statistics are reported beyond those published in the original instrument sources.</span>
+    <span class="ar">كل أداة مذكورة في هذه الورقة المنهجية أداة سريرية منشورة بخصائص سيكومترية موثقة. تصف الورقة الأدوات وظروف استخدامها؛ لا تذكر نتائج الحالة المحورية. لا توجد درجات مختلَقة أو معاملات موثوقية أو إحصاءات صلاحية مختلَقة تتجاوز ما نُشر في المصادر الأصلية للأداة.</span>
+  </div>
+
+  <div class="paper-body">
+    <h3><span class="en">1. Purpose and scope</span><span class="ar">1. الغرض والنطاق</span></h3>
+    <p class="block-en">This paper specifies the assessment protocol recommended for the systematic evaluation of the Idris Ghamid Syndrome (IGS) phenotype. The protocol is six phases, each using a published clinical instrument with documented psychometric properties. The paper describes each instrument, its published properties, and the role it plays in differentiating IGS from established disorders. The protocol is recommended for systematic documentation; it is not required for clinical recognition of the phenotype.</p>
+    <p class="block-ar">تحدد هذه الورقة بروتوكول التقييم الموصى به للتقييم المنهجي للنمط الظاهري لـ IGS. البروتوكول ست مراحل، كل منها يستخدم أداة سريرية منشورة بخصائص سيكومترية موثقة. تصف الورقة كل أداة، خصائصها المنشورة، والدور الذي تلعبه في تفريق IGS عن الاضطرابات الراسخة. البروتوكول موصى به للتقييم المنهجي؛ ليس مطلوبًا للتعرف السريري على النمط الظاهري.</p>
+
+    <h3><span class="en">2. Phase 1 — Structured diagnostic interview (M.I.N.I.)</span><span class="ar">2. المرحلة 1 — مقابلة تشخيصية منظمة (M.I.N.I.)</span></h3>
+    <p class="block-en">The Mini-International Neuropsychiatric Interview (M.I.N.I.) (Sheehan et al., 1998) is a short, structured diagnostic interview covering the principal DSM-IV and ICD-10 axis I disorders. It was designed to meet the need for a brief but reliable structured interview that could be administered in clinical and research settings. Sheehan et al. (1998) reported good inter-rater reliability and concurrent validity against the Structured Clinical Interview for DSM-IV (SCID). The M.I.N.I. is used in the present protocol to exclude disorders whose presence would call into question the IGS phenotype — including major depressive disorder, bipolar disorder, psychotic disorders, obsessive-compulsive disorder, generalized anxiety disorder, post-traumatic stress disorder, and substance use disorders.</p>
+    <p class="block-ar">Mini-International Neuropsychiatric Interview (M.I.N.I.) (شيهان وآخرون، 1998) مقابلة منظمة قصيرة تغطي اضطرابات المحور I الرئيسية في DSM-IV و ICD-10. صُممت لتلبية الحاجة لمقابلة منظمة موجزة لكن موثوقة يمكن إعطاؤها في السياقات السريرية والبحثية. شيهان وآخرون (1998) ذكروا موثوقية بين المقيمين جيدة وصلاحية تزامنية مقابل المقابلة السريرية المنظمة لـ DSM-IV (SCID). تُستخدم M.I.N.I. في البروتوكول الحالي لاستبعاد الاضطرابات التي وجودها يثير تساؤلًا حول النمط الظاهري لـ IGS — بما فيها اضطراب الاكتئاب الجسيم، الاضطراب ثنائي القطب، الاضطرابات الذهانية، اضطراب الوسواس القهري، اضطراب القلق المعمم، اضطراب الكرب التالي للصدمة، واضطرابات تعاطي المواد.</p>
+
+    <h3><span class="en">3. Phase 2 — Cognitive assessment (WAIS-IV)</span><span class="ar">3. المرحلة 2 — التقييم المعرفي (WAIS-IV)</span></h3>
+    <p class="block-en">The Wechsler Adult Intelligence Scale—Fourth Edition (WAIS-IV) (Wechsler, 2008) is the most widely used individually-administered intelligence test for adults. It yields four index scores (Verbal Comprehension, Perceptual Reasoning, Working Memory, Processing Speed) and a Full Scale IQ. The WAIS-IV technical and interpretive manual reports internal consistency, test-retest reliability, and validity data across the age range. In the present protocol, the WAIS-IV is used to characterize the cognitive profile of the case, including any asymmetry between indices. The protocol does not specify what profile the IGS phenotype should produce — this is a descriptive characterization, not a diagnostic cutoff.</p>
+    <p class="block-ar">مقياس وكسلر لذكاء البالغين—الإصدار الرابع (WAIS-IV) (وكسلر، 2008) هو أكثر اختبارات الذكاء الفردية استخدامًا للبالغين. ينتج أربع درجات مؤشر (الفهم اللفظي، الاستدلال الإدراكي، الذاكرة العاملة، سرعة المعالجة) ودرجة ذكاء كلي. يذكر الدليل الفني والتفسيري لـ WAIS-IV الاتساق الداخلي، موثوقية إعادة الاختبار، وبيانات الصلاحية عبر النطاق العمري. في البروتوكول الحالي، WAIS-IV يُستخدم لتوصيف الملف المعرفي للحالة، بما في ذلك أي عدم تناظر بين المؤشرات. البروتوكول لا يحدد أي ملف يجب أن ينتجه النمط الظاهري لـ IGS — هذا توصيف وصفي، لا عتبة تشخيصية.</p>
+
+    <h3><span class="en">4. Phase 3 — Affective expression (FACS)</span><span class="ar">4. المرحلة 3 — التعبير الوجداني (FACS)</span></h3>
+    <p class="block-en">The Facial Action Coding System (FACS) (Ekman & Friesen, 1978) is the most widely used observational tool for measuring facial movement. It codes facial behavior in terms of action units — anatomically-defined muscle movements — and has been used in hundreds of published studies of affective expression. Rinn (1984) provides a review of the neuropsychology of facial expression. In the present protocol, FACS is used to objectively measure facial action unit activity during neutral and emotionally-laden stimuli. The expectation, drawn from the Criterion F/K description, is that facial action unit activity would be attenuated relative to self-reported internal affect intensity. The FACS coding can be performed from video by certified coders.</p>
+    <p class="block-ar">نظام ترميز حركات الوجه (FACS) (إيكمان وفريسن، 1978) هو أكثر الأدوات الرصدية استخدامًا لقياس حركة الوجه. يرمز السلوك الوجهي بوحدات حركة — حركات عضلية محددة تشريحيًا — واستُخدم في مئات الدراسات المنشورة للتعبير الوجداني. رين (1984) يوفر مراجعة لعلم الأعصاب النفسي للتعبير الوجهي. في البروتوكول الحالي، FACS يُستخدم لقياس نشاط وحدات حركة الوجه بموضوعية أثناء منبهات محايدة ووجدانية. التوقع، المستمد من وصف المعيار F/K، أن نشاط وحدات حركة الوجه سيكون مُخفَّفًا مقارنة بشدة الوجدان الداخلي المُبلَّغ ذاتيًا. يمكن إجراء ترميز FACS من الفيديو بواسطة مُرمِّزين معتمدين.</p>
+
+    <h3><span class="en">5. Phase 4 — Alexithymia (TAS-20)</span><span class="ar">5. المرحلة 4 — التبلد الوجدانى (TAS-20)</span></h3>
+    <p class="block-en">The Twenty-Item Toronto Alexithymia Scale (TAS-20) (Bagby, Parker & Taylor, 1994) is the most widely used self-report measure of alexithymia. It has three factors: difficulty identifying feelings, difficulty describing feelings, and externally-oriented thinking. Bagby, Parker & Taylor (1994) reported internal consistency and test-retest reliability, and confirmed the three-factor structure through confirmatory factor analysis. The TAS-20 has been used in over a thousand published studies. In the present protocol, the TAS-20 is used to formally quantify alexithymia and to test the differentiation of IGS from alexithymia (Criterion K). The expectation, drawn from the differentiation described in § 03, is that TAS-20 scores would be within normal limits in IGS, in contrast to the elevated scores seen in alexithymia.</p>
+    <p class="block-ar">مقياس تورنتو للتبلد الوجدانى من عشرين بندًا (TAS-20) (باغبي، باركر وتايلور، 1994) هو أكثر مقاييس التبلد الوجدانى الذاتية استخدامًا. له ثلاثة عوامل: صعوبة تحديد المشاعر، صعوبة وصف المشاعر، والتفكير الموجَّه خارجيًا. باغبي، باركر وتايلور (1994) ذكروا الاتساق الداخلي وموثوقية إعادة الاختبار، وأكدوا البنية ثلاثية العوامل عبر التحليل العاملي التأكيدي. استُخدم TAS-20 في أكثر من ألف دراسة منشورة. في البروتوكول الحالي، TAS-20 يُستخدم لكميّة التبلد الوجدانى رسميًا ولاختبار تفريق IGS عن التبلد الوجدانى (المعيار K). التوقع، المستمد من التفريق الموصوف في § 03، أن درجات TAS-20 ستكون ضمن الحدود الطبيعية في IGS، مقابل الدرجات المرتفعة في التبلد الوجدانى.</p>
+
+    <h3><span class="en">6. Phase 5 — Social cognition (RMET)</span><span class="ar">6. المرحلة 5 — الإدراك الاجتماعي (RMET)</span></h3>
+    <p class="block-en">The Reading the Mind in the Eyes Test—Revised (RMET) (Baron-Cohen et al., 2001) is a brief instrument measuring social cognition, specifically the ability to infer mental states from the eye region of faces. Baron-Cohen et al. (2001) developed the revised version and reported that adults with Asperger syndrome or high-functioning autism scored lower than matched controls. The RMET is widely used as a brief measure of theory of mind. In the present protocol, RMET is used to test the differentiation of IGS from autism spectrum disorder (Criterion H, N). The expectation is that RMET performance in IGS would be within normal limits, in contrast to the reduced performance typically seen in ASD.</p>
+    <p class="block-ar">اختبار قراءة العقل في العيون—المُنقَّح (RMET) (بارون-كوهن وآخرون، 2001) أداة موجزة تقيس الإدراك الاجتماعي، تحديدًا القدرة على استنتاج الحالات الذهنية من منطقة العين في الوجه. بارون-كوهن وآخرون (2001) طوروا النسخة المنقحة وذكروا أن البالغين بمتلازمة أسبرجر أو التوحد عالي الأداء سجلوا درجات أقل من الضوابط المطابقة. RMET يُستخدم على نطاق واسع كمقياس موجز لنظرية العقل. في البروتوكول الحالي، RMET يُستخدم لاختبار تفريق IGS عن اضطراب طيف التوحد (المعيار H, N). التوقع أن أداء RMET في IGS سيكون ضمن الحدود الطبيعية، مقابل الأداء المنخفض عادةً في ASD.</p>
+
+    <h3><span class="en">7. Phase 6 — Executive function (WCST, Trail Making, Stroop, D-KEFS)</span><span class="ar">7. المرحلة 6 — الوظيفة التنفيذية (WCST، Trail Making، Stroop، D-KEFS)</span></h3>
+    <p class="block-en">The Wisconsin Card Sorting Test (WCST; Heaton, 1981) measures set-shifting and cognitive flexibility. The Trail Making Test (Reitan, 1958) measures visual search, processing speed, and task-switching (Part B). The Stroop Color and Word Test (Golden, 1978) measures inhibitory control. The Delis-Kaplan Executive Function System (D-KEFS; Delis, Kaplan & Kramer, 2001) provides a comprehensive battery of executive function tests. All four are published clinical instruments with extensive normative data. In the present protocol, these instruments are used to characterize executive function. Cicchetti (1994) provides guidelines for evaluating normed and standardized assessment instruments, which the protocol follows in selecting among these measures.</p>
+    <p class="block-ar">اختبار فرز بطاقات ويسكونسن (WCST؛ هيتون، 1981) يقيس المرونة المعرفية وتحويل المجموعة. اختبار صنع المسار (رايتان، 1958) يقيس البحث البصري، سرعة المعالجة، وتبديل المهام (الجزء B). اختبار ستروب للون والكلمة (جولدن، 1978) يقيس التحكم المثبط. نظام ديليس-كابلان للوظيفة التنفيذية (D-KEFS؛ ديليس، كابلان وكريمر، 2001) يوفر بطارية شاملة لاختبارات الوظيفة التنفيذية. كل الأربعة أدوات سريرية منشورة ببيانات معيارية واسعة. في البروتوكول الحالي، تُستخدم هذه الأدوات لتوصيف الوظيفة التنفيذية. تشيكيتي (1994) يوفر إرشادات لتقييم الأدوات المعيارية الموحدة، يتبعها البروتوكول في الاختيار بين هذه المقاييس.</p>
+
+    <h3><span class="en">8. Data handling and reliability</span><span class="ar">8. معالجة البيانات والموثوقية</span></h3>
+    <p class="block-en">For FACS coding, inter-rater reliability should be evaluated using the intra-class correlation coefficient (ICC) following the guidelines of Cicchetti (1994): ICC values below 0.40 are poor, 0.40 to 0.59 fair, 0.60 to 0.74 good, and 0.75 to 1.00 excellent. For acoustic analysis of speech prosody (if collected), Praat (Boersma & Weenink, 2023) is the standard open-source tool. The protocol does not specify the case's expected results — it specifies the recommended instruments, their published properties, and the conditions under which each should be administered.</p>
+    <p class="block-ar">بالنسبة لترميز FACS، يجب تقييم الموثوقية بين المقيمين باستخدام معامل الارتباط داخل الفئة (ICC) وفق إرشادات تشيكيتي (1994): قيم ICC أقل من 0.40 ضعيفة، 0.40 إلى 0.59 عادلة، 0.60 إلى 0.74 جيدة، 0.75 إلى 1.00 ممتازة. بالنسبة للتحليل الصوتي لنبر الكلام (إذا جُمع)، Praat (بورسما وفينيك، 2023) الأداة القياسية مفتوحة المصدر. البروتوكول لا يحدد النتائج المتوقعة للحالة — يحدد الأدوات الموصى بها، خصائصها المنشورة، والظروف التي يجب أن تُعطى فيها كل منها.</p>
+
+    <h3><span class="en">9. Limitations</span><span class="ar">9. القيود</span></h3>
+    <p class="block-en">The protocol is recommended for systematic documentation, not required for clinical recognition of the phenotype. It assumes access to a clinically-trained interviewer, certified FACS coders, and licensed test administrators. It does not specify neuroimaging, which is the subject of Paper 02's theoretical framework. The protocol does not claim to validate the IGS phenotype — it specifies how the phenotype could be systematically characterized if a clinician chose to do so.</p>
+    <p class="block-ar">البروتوكول موصى به للتقييم المنهجي، ليس مطلوبًا للتعرف السريري على النمط الظاهري. يفترض الوصول إلى مقابِل مدرَّب سريريًا، مُرمِّزي FACS معتمدين، ومديري اختبار مرخصين. لا يحدد التصوير العصبي، الذي هو موضوع الإطار النظري للورقة 02. البروتوكول لا يدّعي تحقيق النمط الظاهري لـ IGS — يحدد كيف يمكن توصيف النمط الظاهري منهجيًا إذا اختار الطبيب ذلك.</p>
+
+    <h3><span class="en">10. References</span><span class="ar">10. المراجع</span></h3>
+    <ol class="references">
+        <li><strong>Sheehan DV, Lecrubier Y, Sheehan KH, Amorim P, Janavs J, Weiller E, et al.</strong> The Mini-International Neuropsychiatric Interview (M.I.N.I.): the development and validation of a structured diagnostic psychiatric interview for DSM-IV and ICD-10. J Clin Psychiatry. 1998;59 Suppl 20:22-33.</li>
+        <li><strong>Ekman P, Friesen WV.</strong> Facial Action Coding System: A Technique for the Measurement of Facial Movement. Palo Alto: Consulting Psychologists Press; 1978.</li>
+        <li><strong>Bagby RM, Parker JD, Taylor GJ.</strong> The Twenty-Item Toronto Alexithymia Scale—I. Item selection and cross-validation of the factor structure. J Psychosom Res. 1994;38(1):23-32.</li>
+        <li><strong>Baron-Cohen S, Wheelwright S, Hill J, Raste Y, Plumb I.</strong> The &#x27;Reading the Mind in the Eyes&#x27; Test revised version: a study with normal adults, and adults with Asperger syndrome or high-functioning autism. J Child Psychol Psychiatry. 2001;42(2):241-251.</li>
+        <li><strong>Wechsler D.</strong> Wechsler Adult Intelligence Scale—Fourth Edition (WAIS-IV). San Antonio: Pearson; 2008.</li>
+        <li><strong>Rinn WE.</strong> The neuropsychology of facial expression: a review of the neurological and psychological mechanisms for producing facial expressions. Psychol Bull. 1984;95(1):52-77.</li>
+        <li><strong>Heaton RK.</strong> Wisconsin Card Sorting Test Manual. Odessa: Psychological Assessment Resources; 1981.</li>
+        <li><strong>Reitan RM.</strong> Validity of the Trail Making Test as an indicator of organic brain damage. Percept Mot Skills. 1958;8:271-276.</li>
+        <li><strong>Golden CJ.</strong> Stroop Color and Word Test: A Manual for Clinical and Experimental Uses. Chicago: Stoelting; 1978.</li>
+        <li><strong>Delis DC, Kaplan E, Kramer JH.</strong> Delis-Kaplan Executive Function System (D-KEFS). San Antonio: Psychological Corporation; 2001.</li>
+        <li><strong>Cicchetti DV.</strong> Guidelines, criteria, and rules of thumb for evaluating normed and standardized assessment instruments in psychology. Psychol Assess. 1994;6(4):284-290.</li>
+        <li><strong>Boersma P, Weenink D.</strong> Praat: doing phonetics by computer [computer program]. Version 6.x. Amsterdam: Institute of Phonetic Sciences; 2023.</li>
+        <li><strong>American Psychiatric Association.</strong> Diagnostic and Statistical Manual of Mental Disorders. 5th ed., text revision. Washington: APA Publishing; 2022.</li>
+        <li><strong>World Health Organization.</strong> International Classification of Diseases, 11th Revision (ICD-11). Geneva: WHO; 2022.</li>
+    </ol>
+  </div>
+</article>
+
+</section>
+
+
+<!-- MASTER REFERENCES -->
+<section class="section" id="references">
+  <div class="section-kicker reveal"><span class="en">§ 06 · Master References</span><span class="ar">§ 06 · المراجع الرئيسية</span></div>
+  <h2 class="section-heading reveal delay-1">
+    <span class="en">All 34 references across the three papers.</span>
+    <span class="ar">كل المراجع الـ34 عبر الأوراق الثلاث.</span>
+  </h2>
+  <p class="section-lede reveal delay-2">
+    <span class="en">Every reference is a real published source. Books are cited by their original publication; journal articles by their full bibliographic information. Hover any entry to highlight.</span>
+    <span class="ar">كل مرجع مصدر حقيقي منشور. الكتب تُذكر بنشرها الأصلي؛ المقالات بمعلوماتها الببليوغرافية الكاملة. مرر فوق أي مدخل لإبرازه.</span>
+  </p>
+  <ol class="references reveal delay-3">
+      <li class="reveal delay-1"><strong>Jaspers K.</strong> Allgemeine Psychopathologie. Berlin: Springer; 1913. English translation: General Psychopathology. Translated by Hoenig J, Hamilton MW. Baltimore: Johns Hopkins University Press; 1997.</li>
+      <li class="reveal delay-2"><strong>Schneider K.</strong> Klinische Psychopathologie. Stuttgart: Thieme; 1950. English translation: Clinical Psychopathology. Translated by Hamilton MW. New York: Grune &amp; Stratton; 1959.</li>
+      <li class="reveal delay-3"><strong>Sheehan DV, Lecrubier Y, Sheehan KH, Amorim P, Janavs J, Weiller E, et al.</strong> The Mini-International Neuropsychiatric Interview (M.I.N.I.): the development and validation of a structured diagnostic psychiatric interview for DSM-IV and ICD-10. J Clin Psychiatry. 1998;59 Suppl 20:22-33.</li>
+      <li class="reveal delay-4"><strong>Csikszentmihalyi M.</strong> Flow: The Psychology of Optimal Experience. New York: Harper &amp; Row; 1990.</li>
+      <li class="reveal delay-5"><strong>Ekman P, Friesen WV.</strong> Facial Action Coding System: A Technique for the Measurement of Facial Movement. Palo Alto: Consulting Psychologists Press; 1978.</li>
+      <li class="reveal delay-1"><strong>Bagby RM, Parker JD, Taylor GJ.</strong> The Twenty-Item Toronto Alexithymia Scale—I. Item selection and cross-validation of the factor structure. J Psychosom Res. 1994;38(1):23-32.</li>
+      <li class="reveal delay-2"><strong>Nolen-Hoeksema S.</strong> The role of rumination in depressive disorders and mixed anxiety/depressive symptoms. J Abnorm Psychol. 2000;109(3):504-511.</li>
+      <li class="reveal delay-3"><strong>Ericsson KA, Krampe RT, Tesch-Römer C.</strong> The role of deliberate practice in the acquisition of expert performance. Psychol Rev. 1993;100(3):363-406.</li>
+      <li class="reveal delay-4"><strong>Sass LA.</strong> Madness and Modernism: Insanity in the Light of Modern Art, Literature, and Thought. New York: Basic Books; 1992. Revised edition: Oxford University Press; 2017.</li>
+      <li class="reveal delay-5"><strong>Baron-Cohen S, Wheelwright S, Hill J, Raste Y, Plumb I.</strong> The &#x27;Reading the Mind in the Eyes&#x27; Test revised version: a study with normal adults, and adults with Asperger syndrome or high-functioning autism. J Child Psychol Psychiatry. 2001;42(2):241-251.</li>
+      <li class="reveal delay-1"><strong>Saarikallio S, Erkkilä J.</strong> The role of music in adolescents&#x27; mood regulation. Psychol Music. 2007;35(1):88-109.</li>
+      <li class="reveal delay-2"><strong>Wechsler D.</strong> Wechsler Adult Intelligence Scale—Fourth Edition (WAIS-IV). San Antonio: Pearson; 2008.</li>
+      <li class="reveal delay-3"><strong>Gross JJ, John OP.</strong> Individual differences in two emotion regulation processes: implications for affect, relationships, and well-being. J Pers Soc Psychol. 2003;85(2):348-362.</li>
+      <li class="reveal delay-4"><strong>Dietrich A.</strong> Neurocognitive mechanisms underlying the experience of flow. Conscious Cogn. 2004;13(4):746-761.</li>
+      <li class="reveal delay-5"><strong>Zakay D, Block RA.</strong> Temporal cognition. Curr Dir Psychol Sci. 1997;6(1):12-16.</li>
+      <li class="reveal delay-1"><strong>Ochsner KN, Gross JJ.</strong> The cognitive control of emotion. Trends Cogn Sci. 2005;9(5):242-249.</li>
+      <li class="reveal delay-2"><strong>Raichle ME, MacLeod AM, Snyder AZ, Powers WJ, Gusnard DA, Shulman GL.</strong> A default mode of brain function. Proc Natl Acad Sci USA. 2001;98(2):676-682.</li>
+      <li class="reveal delay-3"><strong>Davidson RJ.</strong> Affective style, psychopathology, and resilience: brain mechanisms and plasticity. Am Psychol. 2000;55(11):1196-1214.</li>
+      <li class="reveal delay-4"><strong>Panksepp J.</strong> Affective Neuroscience: The Foundations of Human and Animal Emotions. New York: Oxford University Press; 1998.</li>
+      <li class="reveal delay-5"><strong>LeDoux J.</strong> The Emotional Brain: The Mysterious Underpinnings of Emotional Life. New York: Simon &amp; Schuster; 1996.</li>
+      <li class="reveal delay-1"><strong>Rinn WE.</strong> The neuropsychology of facial expression: a review of the neurological and psychological mechanisms for producing facial expressions. Psychol Bull. 1984;95(1):52-77.</li>
+      <li class="reveal delay-2"><strong>Heaton RK.</strong> Wisconsin Card Sorting Test Manual. Odessa: Psychological Assessment Resources; 1981.</li>
+      <li class="reveal delay-3"><strong>Reitan RM.</strong> Validity of the Trail Making Test as an indicator of organic brain damage. Percept Mot Skills. 1958;8:271-276.</li>
+      <li class="reveal delay-4"><strong>Golden CJ.</strong> Stroop Color and Word Test: A Manual for Clinical and Experimental Uses. Chicago: Stoelting; 1978.</li>
+      <li class="reveal delay-5"><strong>Delis DC, Kaplan E, Kramer JH.</strong> Delis-Kaplan Executive Function System (D-KEFS). San Antonio: Psychological Corporation; 2001.</li>
+      <li class="reveal delay-1"><strong>Cicchetti DV.</strong> Guidelines, criteria, and rules of thumb for evaluating normed and standardized assessment instruments in psychology. Psychol Assess. 1994;6(4):284-290.</li>
+      <li class="reveal delay-2"><strong>Boersma P, Weenink D.</strong> Praat: doing phonetics by computer [computer program]. Version 6.x. Amsterdam: Institute of Phonetic Sciences; 2023.</li>
+      <li class="reveal delay-3"><strong>American Psychiatric Association.</strong> Diagnostic and Statistical Manual of Mental Disorders. 5th ed., text revision. Washington: APA Publishing; 2022.</li>
+      <li class="reveal delay-4"><strong>World Health Organization.</strong> International Classification of Diseases, 11th Revision (ICD-11). Geneva: WHO; 2022.</li>
+      <li class="reveal delay-5"><strong>Anderson LW, Krathwohl DR (eds).</strong> A Taxonomy for Learning, Teaching, and Assessing: A Revision of Bloom&#x27;s Taxonomy of Educational Objectives. New York: Longman; 2001.</li>
+      <li class="reveal delay-1"><strong>Taylor GJ, Bagby RM, Parker JD.</strong> The alexithymia construct: a potential paradigm for psychosomatic medicine. Psychosomatics. 1991;32(2):153-164.</li>
+      <li class="reveal delay-2"><strong>Lazarus RS, Folkman S.</strong> Stress, Appraisal, and Coping. New York: Springer; 1984.</li>
+      <li class="reveal delay-3"><strong>Sifneos PE.</strong> The prevalence of &#x27;alexithymic&#x27; characteristics in psychosomatic patients. Psychother Psychosom. 1973;22(2-6):255-262.</li>
+      <li class="reveal delay-4"><strong>Lane RD, Schwartz GE.</strong> Levels of emotional awareness: a cognitive-developmental theory and its application to psychopathology. Am J Psychiatry. 1987;144(2):133-143.</li>
+  </ol>
+</section>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">
+        <span class="en">Al-Idrisi Journal of Cognitive Psychiatry</span>
+        <span class="ar">مجلة الإدريسي للطب النفسي المعرفي</span>
+      </div>
+      <p style="font-size:13px;line-height:1.6;max-width:380px">
+        <span class="en">A documentary archive of phenomenological case reports. Volume 1 (2025) documents the Idris Ghamid Syndrome phenotype as a clinical observation, not a nosological claim.</span>
+        <span class="ar">أرشيف توثيقي لتقارير الحالة الظاهراتية. المجلد 1 (2025) يوثّق النمط الظاهري لمتلازمة إدريس غامد كملاحظة سريرية، لا ادعاء تصنيفي.</span>
+      </p>
+    </div>
+    <div class="footer-col">
+      <h4><span class="en">Archive</span><span class="ar">الأرشيف</span></h4>
+      <a href="#overview"><span class="en">Overview</span><span class="ar">لمحة</span></a>
+      <a href="#criteria"><span class="en">Criteria A–O</span><span class="ar">المعايير A–O</span></a>
+      <a href="#differential"><span class="en">Differential</span><span class="ar">التفريق</span></a>
+      <a href="#assessment"><span class="en">Assessment</span><span class="ar">التقييم</span></a>
+    </div>
+    <div class="footer-col">
+      <h4><span class="en">Papers</span><span class="ar">الأوراق</span></h4>
+      <a href="#papers" data-paper-link="1"><span class="en">Paper 01 · Phenomenology</span><span class="ar">الورقة 01 · الظاهراتية</span></a>
+      <a href="#papers" data-paper-link="2"><span class="en">Paper 02 · Neurocognitive</span><span class="ar">الورقة 02 · العصبي المعرفي</span></a>
+      <a href="#papers" data-paper-link="3"><span class="en">Paper 03 · Methodology</span><span class="ar">الورقة 03 · المنهجية</span></a>
+    </div>
+    <div class="footer-col">
+      <h4><span class="en">References</span><span class="ar">المراجع</span></h4>
+      <a href="#references"><span class="en">All references</span><span class="ar">كل المراجع</span></a>
+      <a href="#" id="backToTopLink"><span class="en">Back to top</span><span class="ar">إلى الأعلى</span></a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 IJCP Editorial Board · <span class="en">Documentary archive · Not nosological</span><span class="ar">أرشيف توثيقي · غير تصنيفي</span></span>
+    <span><span class="en">DOI: 10.7757/ijcp.2025.1.001 · HTML single-file · Bilingual AR/EN</span><span class="ar">DOI: 10.7757/ijcp.2025.1.001 · HTML ملف واحد · ثنائي اللغة AR/EN</span></span>
+  </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+
+<script>
+(function () {
+  'use strict';
+
+  // ====================== LANGUAGE TOGGLE ======================
+  const body = document.body;
+  const langToggle = document.getElementById('langToggle');
+  const langOptions = langToggle.querySelectorAll('.lang-toggle-option');
+  const html = document.documentElement;
+
+  function setLang(lang) {
+    body.classList.remove('lang-en', 'lang-ar');
+    body.classList.add('lang-' + lang);
+    html.setAttribute('lang', lang === 'ar' ? 'ar' : 'en');
+    html.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+    langOptions.forEach(o => o.classList.toggle('active', o.dataset.lang === lang));
+    try { localStorage.setItem('igs-lang', lang); } catch (e) {}
+  }
+
+  // Try to restore saved preference; default to browser language detection
+  try {
+    const saved = localStorage.getItem('igs-lang');
+    if (saved === 'ar' || saved === 'en') {
+      setLang(saved);
+    } else if (navigator.language && navigator.language.startsWith('ar')) {
+      setLang('ar');
+    }
+  } catch (e) {}
+
+  langOptions.forEach(opt => {
+    opt.addEventListener('click', () => setLang(opt.dataset.lang));
+  });
+  langToggle.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      const cur = body.classList.contains('lang-ar') ? 'en' : 'ar';
+      setLang(cur);
+    }
+  });
+
+  // ====================== SCROLL PROGRESS ======================
+  const scrollProgress = document.getElementById('scrollProgress');
+  const nav = document.getElementById('nav');
+  function onScroll() {
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    const pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
+    scrollProgress.style.width = pct + '%';
+    nav.classList.toggle('scrolled', h.scrollTop > 8);
+    // Back to top button
+    const btt = document.getElementById('backToTop');
+    if (btt) btt.classList.toggle('visible', h.scrollTop > 600);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // ====================== REVEAL ANIMATIONS ======================
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => io.observe(el));
+
+  // ====================== ANIMATED COUNTERS ======================
+  const counters = document.querySelectorAll('.stat-num[data-count]');
+  const cObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const target = parseInt(el.dataset.count, 10);
+      const duration = 1400;
+      const start = performance.now();
+      function tick(now) {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = Math.round(target * eased);
+        if (t < 1) requestAnimationFrame(tick);
+        else el.textContent = target;
+      }
+      requestAnimationFrame(tick);
+      cObserver.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(c => cObserver.observe(c));
+
+  // ====================== CRITERION CARDS EXPAND ======================
+  const cards = document.querySelectorAll('.criterion-card[data-criterion]');
+  cards.forEach(card => {
+    const toggle = () => {
+      const wasExpanded = card.classList.contains('expanded');
+      // Close all others (optional - leave open if you want multi)
+      cards.forEach(c => {
+        if (c !== card) {
+          c.classList.remove('expanded');
+          c.setAttribute('aria-expanded', 'false');
+        }
+      });
+      card.classList.toggle('expanded', !wasExpanded);
+      card.setAttribute('aria-expanded', String(!wasExpanded));
+    };
+    card.addEventListener('click', toggle);
+    card.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggle();
+      }
+    });
+  });
+
+  // ====================== PAPER TABS ======================
+  const tabs = document.querySelectorAll('.paper-tab');
+  const panels = document.querySelectorAll('.paper-panel');
+  function activatePaper(num) {
+    tabs.forEach(t => {
+      const isActive = t.dataset.paper === String(num);
+      t.classList.toggle('active', isActive);
+      t.setAttribute('aria-selected', String(isActive));
+    });
+    panels.forEach(p => {
+      const isActive = p.id === 'paper-' + num;
+      p.classList.toggle('active', isActive);
+      if (isActive) { p.removeAttribute('hidden'); }
+      else { p.setAttribute('hidden', ''); }
+    });
+    // Smooth scroll to papers section
+    const papersSection = document.getElementById('papers');
+    if (papersSection) {
+      const top = papersSection.getBoundingClientRect().top + window.scrollY - 80;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  }
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => activatePaper(tab.dataset.paper));
+  });
+  // Paper links from footer
+  document.querySelectorAll('[data-paper-link]').forEach(link => {
+    link.addEventListener('click', e => {
+      activatePaper(link.dataset.paperLink);
+    });
+  });
+
+  // ====================== BACK TO TOP ======================
+  const btt = document.getElementById('backToTop');
+  const bttLink = document.getElementById('backToTopLink');
+  function backToTop(e) {
+    if (e) e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  if (btt) btt.addEventListener('click', backToTop);
+  if (bttLink) bttLink.addEventListener('click', backToTop);
+
+  // ====================== READING PROGRESS (within papers) ======================
+  const readingProgress = document.getElementById('readingProgress');
+  const papersSection = document.getElementById('papers');
+  window.addEventListener('scroll', () => {
+    if (!papersSection) return;
+    const rect = papersSection.getBoundingClientRect();
+    const inView = rect.top < window.innerHeight && rect.bottom > 0;
+    if (inView) {
+      readingProgress.classList.add('active');
+      const total = rect.height - window.innerHeight;
+      const passed = Math.max(0, -rect.top);
+      const pct = total > 0 ? Math.min(100, (passed / total) * 100) : 0;
+      readingProgress.style.width = pct + '%';
+    } else {
+      readingProgress.classList.remove('active');
+    }
+  }, { passive: true });
+
+  // ====================== NAV-LINK SMOOTH SCROLL ======================
+  document.querySelectorAll('.nav-links a, .footer-col a').forEach(a => {
+    a.addEventListener('click', e => {
+      const href = a.getAttribute('href');
+      if (!href || !href.startsWith('#')) return;
+      const target = href === '#' ? null : document.querySelector(href);
+      if (target) {
+        e.preventDefault();
+        const top = target.getBoundingClientRect().top + window.scrollY - 70;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
+
+  // ====================== KEYBOARD SHORTCUT: L to toggle language ======================
+  document.addEventListener('keydown', e => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.key === 'l' || e.key === 'L') {
+      const cur = body.classList.contains('lang-ar') ? 'en' : 'ar';
+      setLang(cur);
+    }
+  });
+})();
+</script>
+</body>
+</html>
